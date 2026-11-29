@@ -23,9 +23,9 @@ declare(strict_types=1);
  * login (must_change_password = TRUE).
  */
 
-require_once __DIR__ . '/../app/lib/config.php';
+require_once __DIR__.'/../app/lib/config.php';
 
-require_once __DIR__ . '/../app/lib/db.php';
+require_once __DIR__.'/../app/lib/db.php';
 
 const SEED_SERVICES = ['Poli Umum' => 'PU', 'Poli Gigi' => 'PG', 'Konseling/Psikologi' => 'PK'];
 
@@ -112,7 +112,7 @@ $resetNurse = in_array(
 try {
     $pdo = db();
 } catch (Throwable $exception) {
-    fwrite(STDERR, 'Gagal terhubung ke basis data: ' . $exception->getMessage() . "\n");
+    fwrite(STDERR, 'Gagal terhubung ke basis data: '.$exception->getMessage()."\n");
 
     exit(1);
 }
@@ -149,7 +149,7 @@ try {
         $serviceId = $findService->fetchColumn();
 
         if (false === $serviceId) {
-            throw new RuntimeException('Layanan tidak ditemukan: ' . $doctor['service']);
+            throw new RuntimeException('Layanan tidak ditemukan: '.$doctor['service']);
         }
 
         $findDoctor->execute([$doctor['name'], $serviceId]);
@@ -187,7 +187,7 @@ try {
         'INSERT INTO users (username, full_name, role, email) VALUES (?, ?, ?, ?)
          ON CONFLICT (username) DO UPDATE
              SET username = EXCLUDED.username,
-                 ' . $emailUpdate . '
+                 '.$emailUpdate.'
          RETURNING id'
     );
     $upsertUser->execute([SEED_ADMIN_USERNAME, SEED_ADMIN_FULL_NAME, SEED_ADMIN_ROLE, $adminEmail]);
@@ -236,7 +236,7 @@ try {
         'INSERT INTO users (username, full_name, role, email) VALUES (?, ?, ?, ?)
          ON CONFLICT (username) DO UPDATE
              SET username = EXCLUDED.username,
-                 ' . $nurseEmailUpdate . '
+                 '.$nurseEmailUpdate.'
          RETURNING id'
     );
     $upsertNurse->execute([SEED_NURSE_USERNAME, SEED_NURSE_FULL_NAME, SEED_NURSE_ROLE, $nurseEmail]);
@@ -271,14 +271,14 @@ try {
         $pdo->rollBack();
     }
 
-    fwrite(STDERR, 'Seeding gagal: ' . $exception->getMessage() . "\n");
+    fwrite(STDERR, 'Seeding gagal: '.$exception->getMessage()."\n");
 
     exit(1);
 }
 
 fwrite(
     STDOUT,
-    'Seeding selesai: ' . count(SEED_SERVICES) . ' layanan, ' . count(SEED_DOCTORS) . " dokter, dan akun admin ({$userId}) disiapkan.\n"
+    'Seeding selesai: '.count(SEED_SERVICES).' layanan, '.count(SEED_DOCTORS)." dokter, dan akun admin ({$userId}) disiapkan.\n"
 );
 
 exit(0);

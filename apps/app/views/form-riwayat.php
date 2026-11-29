@@ -58,7 +58,7 @@ $error = $error ?? null;
                             @blur="touched = true; isValid = nimNip != '' && /^\d*$/.test(nimNip)">
                     </div>
 
-                    <div class="h-4">
+                    <div>
                         <span class="text-xs text-red-500"
                             x-show="touched && (nimNip === '' || !/^\d*$/.test(nimNip))"
                             x-transition>
@@ -87,16 +87,45 @@ $error = $error ?? null;
                             @blur="touched = true">
 
                     </div>
-                    <div class="h-4">
+                    <div>
                         <span class="text-xs text-red-500"
                             x-show="touched && tanggalLahir === ''"
                             x-transition>Wajib diisi</span>
                     </div>
                 </div>
 
-                <div class="flex justify-end w-[250px]">
-                    <a href="#" class="text-teal-500 text-sm -mt-4 font-medium hover:text-teal-700 hover:underline">Bantuan?</a>
-                </div>
+                 <div class="flex justify-end w-full px-6 mt-1"
+                                        x-data="{ open: false }">
+                                        <button type="button" class="text-teal-500 text-[14px] font-medium hover:text-teal-800 hover:underline"
+                                            @click="open = !open"
+                                            :aria-expanded="open"
+                                            aria-haspopup="true">Bantuan?</button>
+                                        <template x-teleport="body">
+                                            <div class="absolute inset-0 z-10 opacity-0 invisible transition-all duration-300 flex items-center justify-center  bg-black/70 backdrop-blur-2xl"
+                                                :class="open && 'opacity-100! visible!'">
+                                                <div class="relative w-full max-w-4xl  h-120 rounded-xl bg-white overflow-hidden">
+
+                                                    <div class="absolute h-full w-[45%]  bg-[url(/images/bantuan.webp)] bg-cover bg-center outline-3 outline-teal-700"></div>
+
+                                                    <button type="button" class="absolute right-[3%] top-[4%] h-8 w-8 flex items-center justify-center z-999"
+                                                        @click="open = !open"> <i class="ph ph-plus text-4xl text-teal-700 rotate-45"></i></button>
+
+                                                    <div class="absolute text-slate-900 left-1/2">
+                                                        <div class="py-10">
+                                                            <h1 class="text-5xl font-bold tracking-tight max-w-[50%] text-teal-700">Bantuan</h1>
+                                                            <h1 class="text-7xl font-bold tracking-tight max-w-[50%] text-teal-700">Poliklinik</h1>
+                                                        </div>
+                                                        <div class="flex flex-col gap-2 text-base max-w-[87%] text-justify">
+                                                            <p>1. Pastikan NIM/NIP aktif di sistem civitas akademika dan isi tanggal lahir serta keluhan sesuai kondisi saat ini.</p>
+                                                            <p>2. Pastikan mengisi form sesuai dengan ketentuan berobat</p>
+                                                            <p>3. Hubungi call center / admin poliklinik jika NIM/NIP tidak terdaftar atau form gagal dikirim dengan klik tautan di <a href="/kontak" class="text-teal-500 hover:text-teal-700 hover:underline">sini</a>.</p>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
+                                    </div>
 
                 <div class="flex flex-col items-center gap-2 mt-6 w-full">
                     <button type="submit" class="w-[188px] h-[52px] smooth-corners-md rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-600 transition-colors shadow-md">
@@ -104,7 +133,7 @@ $error = $error ?? null;
                         <i class="ph ph-magnifying-glass text-white text-[18px]"></i>
                     </button>
 
-                    <a href="/" class="text-sm font-medium text-slate-500 hover:text-teal-600 hover:underline"
+                    <a href="/" class="text-sm font-medium mt-2 text-slate-500 hover:text-teal-600 hover:underline"
                         onclick="localStorage.clear();">
                         Batal
                     </a>

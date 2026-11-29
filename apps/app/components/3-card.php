@@ -8,7 +8,7 @@ foreach ($attendance as $medis) {
     $present = (bool) $medis['is_present'];
     $start = null !== ($medis['start_time'] ?? null) ? substr((string) $medis['start_time'], 0, 5) : '';
     $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
-    $hours = ('' !== $start && '' !== $end) ? $start . ' - ' . $end : '-';
+    $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
 
     // create the group the first time for each service
     if (!isset($services[$serviceName])) {
@@ -74,16 +74,16 @@ foreach ($attendance as $medis) {
                 <?php echo csrf_field(); ?>
                 <button type="submit" class="w-full text-left">
                     <div class="flex flex-col w-80 h-110 bg-cover bg-center p-4 transition-all transform hover:scale-110 hover:outline hover:outline-4 hover:outline-teal-500 hover:shadow-2xl hover:shadow-teal-700/75 shadow-md shadow-gray-500 active:scale-100"
-                        style="background-image: linear-gradient(180deg, rgba(102,102,102,0) 50.48%, rgba(0,0,0,0.7) 78.85%), url('<?php echo ($imageform); ?>');">
+                        style="background-image: linear-gradient(180deg, rgba(102,102,102,0) 50.48%, rgba(0,0,0,0.7) 78.85%), url('<?php echo $imageform; ?>');">
                         <div class="mt-auto">
                             <h3 class="text-4xl font-bold m-2 text-white"><?php echo $nameform; ?></h3>
                             <div class="scale-80 left-0 -translate-x-4">
                                 <?php
                                 $status_tag = $status;
-                                $label_tag = $labelfortag;
+            $label_tag = $labelfortag;
 
-                                include __DIR__ . '/../components/tag.php';
-                                ?>
+            include __DIR__.'/../components/tag.php';
+            ?>
                             </div>
                         </div>
                     </div>

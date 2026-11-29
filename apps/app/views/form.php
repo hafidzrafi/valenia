@@ -229,7 +229,7 @@ include __DIR__.'/../components/step.php'; ?>
                                             :class="{
                                         'text-red-500': touched && jeniskelamin === ''
                                         }"
-                                            x-model="jeniskelamin"      
+                                            x-model="jeniskelamin"
                                             @blur="touched = true">
                                             <option value="">Pilih...</option>
                                             <option value="L" <?php echo ($old['gender'] ?? '') === 'L' ? 'selected' : ''; ?>>Laki-laki</option>
@@ -275,8 +275,37 @@ include __DIR__.'/../components/step.php'; ?>
                                             x-show="touched && keluhan === ''"
                                             x-transition>Wajib diisi</span>
                                     </div>
-                                    <div class="flex justify-end mt-1">
-                                        <a href="#" class="text-teal-500 text-[14px] font-medium hover:text-teal-800 hover:underline">Bantuan?</a>
+                                    <div class="flex justify-end mt-1"
+                                        x-data="{ open: false }">
+                                        <button type="button" class="text-teal-500 text-[14px] font-medium hover:text-teal-800 hover:underline"
+                                            @click="open = !open"
+                                            :aria-expanded="open"
+                                            aria-haspopup="true">Bantuan?</button>
+                                        <template x-teleport="body">
+                                            <div class="absolute inset-0 z-10 opacity-0 invisible transition-all duration-300 flex items-center justify-center  bg-black/70 backdrop-blur-2xl"
+                                                :class="open && 'opacity-100! visible!'">
+                                                <div class="relative w-full max-w-4xl  h-120 rounded-xl bg-white overflow-hidden">
+
+                                                    <div class="absolute h-full w-[45%]  bg-[url(/images/bantuan.webp)] bg-cover bg-center outline-3 outline-teal-700"></div>
+
+                                                    <button type="button" class="absolute right-[3%] top-[4%] h-8 w-8 flex items-center justify-center z-999"
+                                                        @click="open = !open"> <i class="ph ph-plus text-4xl text-teal-700 rotate-45"></i></button>
+
+                                                    <div class="absolute text-slate-900 left-1/2">
+                                                        <div class="py-10">
+                                                            <h1 class="text-5xl font-bold tracking-tight max-w-[50%] text-teal-700">Bantuan</h1>
+                                                            <h1 class="text-7xl font-bold tracking-tight max-w-[50%] text-teal-700">Poliklinik</h1>
+                                                        </div>
+                                                        <div class="flex flex-col gap-2 text-base max-w-[87%] text-justify">
+                                                            <p>1. Pastikan NIM/NIP aktif di sistem civitas akademika dan isi tanggal lahir serta keluhan sesuai kondisi saat ini.</p>
+                                                            <p>2. Pastikan mengisi form sesuai dengan ketentuan berobat</p>
+                                                            <p>3. Hubungi call center / admin poliklinik jika NIM/NIP tidak terdaftar atau form gagal dikirim dengan klik tautan di <a href="/kontak" class="text-teal-500 hover:text-teal-700 hover:underline">sini</a>.</p>
+                                                        </div>
+
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </template>
                                     </div>
                                 </div>
                             </div>
