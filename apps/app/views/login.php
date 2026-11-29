@@ -32,7 +32,7 @@
 
                 <div class="flex flex-col gap-1.5">
                     <label for="username" class="text-[11px] font-semibold uppercase tracking-wide text-slate-800">
-                        Email / NIP
+                        Email / STR
                     </label>
                     <input id="username" type="text" name="username" required autocomplete="username"
                         value="<?php echo e($username ?? ''); ?>"
