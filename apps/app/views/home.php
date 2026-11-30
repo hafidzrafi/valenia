@@ -108,7 +108,7 @@ ob_start();
         </div>
 
         <div class="relative  w-full max-w-[85%] mx-auto  p-20 overflow-hidden flex flex-col md:flex-row items-center justify-between gap-15 mb-6">
-            
+
 
             <div class="text-left   rounded-4xl">
                 <h2 class="text-4xl font-bold tracking-tight text-teal-700 mb-3">

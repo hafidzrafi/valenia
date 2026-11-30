@@ -1,7 +1,22 @@
 <?php
-// Default fallback
+start_app_session();
 
 $code = $code ?? 404;
+
+$role = 'guest';
+$userId = $_SESSION['user_id'] ?? null;
+
+if (is_string($userId) && '' !== $userId) {
+    $stmt = db()->prepare('SELECT role FROM users WHERE id = :id AND is_active');
+    $stmt->execute(['id' => $userId]);
+    $role = $stmt->fetchColumn() ?: 'guest';
+}
+
+$link = match ($role) {
+    'admin' => '/admin',
+    'perawat' => '/admin',
+    default => '/',
+};
 $title = $title ?? match ($code) {
     404 => 'Halaman tidak ditemukan',
     419 => 'Form Kadaluarsa',
@@ -24,7 +39,7 @@ $desc = $desc ?? match ($code) {
 
     <div class="relative min-h-screen flex items-center overflow-hidden">
 
-        
+
         <div class="pointer-events-none inset-0 absolute text-teal-500/50" aria-hidden="true">
             <i class="ph ph-magnifying-glass-plus absolute text-5xl z-10 left-175 top-35 drop-shadow-sm"></i>
             <i class="ph ph-first-aid absolute text-7xl z-10 bottom-12 right-18 m-10 rotate-2 drop-shadow-sm"></i>
@@ -42,7 +57,7 @@ $desc = $desc ?? match ($code) {
             style="box-shadow: -5px 10px 5px 0 rgba(0,0,0,0.1);">
             <h1 class="text-5xl font-black text-left max-w-[90%]  text-teal-900"><?php echo $title; ?></h1>
             <p class="text-left text-base max-w-[90%] mb-2"><?php echo $desc; ?></p>
-            <a href="/" class="w-42 h-10 bg-teal-500 flex items-center justify-center rounded-2xl text-white transition duration-150  hover:bg-teal-700 hover:scale-110  ">Kembali ke Beranda</a>
+            <a href="<?php echo $link; ?>" class="w-42 h-10 bg-teal-500 flex items-center justify-center rounded-2xl text-white transition duration-150  hover:bg-teal-700 hover:scale-110  ">Kembali ke Beranda</a>
         </div>
 
         <svg viewBox="0 0 200 200" class="absolute w-160 left-1/2 -translate-x-10 rotate-30  opacity-20">
