@@ -72,6 +72,11 @@ const SEED_ADMIN_FULL_NAME = 'Administrator';
 const SEED_ADMIN_ROLE = 'admin';
 const SEED_ADMIN_PASSWORD_DEFAULT = 'admin12345';
 
+const SEED_NURSE_USERNAME = 'perawat';
+const SEED_NURSE_FULL_NAME = 'Perawat Poliklinik';
+const SEED_NURSE_ROLE = 'perawat';
+const SEED_NURSE_PASSWORD_DEFAULT = 'perawat12345';
+
 $force = in_array('--force', $argv ?? [], true);
 $isProduction = 'production' === env('APP_ENV');
 
@@ -94,6 +99,12 @@ if ($isProduction) {
 
 $resetAdmin = in_array(
     strtolower(trim((string) env('SEED_ADMIN_RESET_PASSWORD', '0'))),
+    ['1', 'true', 'yes'],
+    true,
+);
+
+$resetNurse = in_array(
+    strtolower(trim((string) env('SEED_NURSE_RESET_PASSWORD', '0'))),
     ['1', 'true', 'yes'],
     true,
 );
@@ -204,6 +215,54 @@ try {
 
     if ($resetAdmin) {
         $pdo->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$userId]);
+    }
+
+    // 5) Nurse user. Same rules as the admin: an email is only written when
+    //    SEED_NURSE_EMAIL is provided; a normal seed fills a missing address
+    //    but never overwrites one; a reset seed replaces it when a new one
+    //    is provided.
+    $nurseEmail = env('SEED_NURSE_EMAIL');
+    $nurseEmail = is_string($nurseEmail) && '' !== trim($nurseEmail) ? strtolower(trim($nurseEmail)) : null;
+
+    if (null !== $nurseEmail && false === filter_var($nurseEmail, FILTER_VALIDATE_EMAIL)) {
+        throw new RuntimeException('SEED_NURSE_EMAIL tidak valid.');
+    }
+
+    $nurseEmailUpdate = $resetNurse && null !== $nurseEmail
+        ? 'email = EXCLUDED.email'
+        : 'email = COALESCE(users.email, EXCLUDED.email)';
+
+    $upsertNurse = $pdo->prepare(
+        'INSERT INTO users (username, full_name, role, email) VALUES (?, ?, ?, ?)
+         ON CONFLICT (username) DO UPDATE
+             SET username = EXCLUDED.username,
+                 '.$nurseEmailUpdate.'
+         RETURNING id'
+    );
+    $upsertNurse->execute([SEED_NURSE_USERNAME, SEED_NURSE_FULL_NAME, SEED_NURSE_ROLE, $nurseEmail]);
+    $nurseId = (string) $upsertNurse->fetchColumn();
+
+    // 6) Nurse credential (hashed). A normal run never overwrites an existing
+    //    password; SEED_NURSE_RESET_PASSWORD=1 replaces it and revokes sessions.
+    $nursePassword = env('SEED_NURSE_PASSWORD', SEED_NURSE_PASSWORD_DEFAULT) ?? SEED_NURSE_PASSWORD_DEFAULT;
+    $nurseHash = password_hash($nursePassword, $algorithm);
+
+    $nurseCredentialSql = 'INSERT INTO credentials (user_id, password_hash, must_change_password)
+                           VALUES (?, ?, TRUE)
+                           ON CONFLICT (user_id, provider) ';
+
+    $nurseCredentialSql .= $resetNurse
+        ? 'DO UPDATE SET password_hash = EXCLUDED.password_hash,
+                       must_change_password = TRUE,
+                       failed_attempts = 0,
+                       locked_until = NULL,
+                       updated_at = now()'
+        : 'DO NOTHING';
+
+    $pdo->prepare($nurseCredentialSql)->execute([$nurseId, $nurseHash]);
+
+    if ($resetNurse) {
+        $pdo->prepare('DELETE FROM sessions WHERE user_id = ?')->execute([$nurseId]);
     }
 
     $pdo->commit();
