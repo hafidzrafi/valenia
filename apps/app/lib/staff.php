@@ -493,3 +493,124 @@ function complete_staff_visit(string $visitId, string $actorId, string $diagnosi
 
     return ['ok' => true, 'error' => null];
 }
+
+/**
+ * One page of the visit history, newest first, across every date.
+ *
+ * Filtering and paging run in SQL: visits grow without bound, unlike the staff
+ * account list that admin.pengguna.php filters in PHP. The search matches the
+ * patient name anywhere and the identity number as a prefix, so typing a NIM
+ * does not scan the whole table.
+ *
+ * @return array{rows: list<array<string, mixed>>, total: int, page: int, pages: int, per_page: int}
+ */
+function visit_history_page(string $search = '', string $serviceId = '', string $status = '', int $page = 1, int $perPage = 10): array
+{
+    $conditions = [];
+    $params = [];
+
+    $search = trim($search);
+
+    if ('' !== $search) {
+        $conditions[] = '(p.full_name ILIKE :search OR p.identity_number LIKE :identity)';
+        $params['search'] = '%'.$search.'%';
+        $params['identity'] = $search.'%';
+    }
+
+    if ('' !== $serviceId) {
+        $conditions[] = 'v.service_id = :service';
+        $params['service'] = $serviceId;
+    }
+
+    if ('' !== $status) {
+        $conditions[] = 'v.status = :status';
+        $params['status'] = $status;
+    }
+
+    $from = ' FROM visits v'
+        .' JOIN services s ON s.id = v.service_id'
+        .' JOIN patients p ON p.id = v.patient_id'
+        .([] === $conditions ? '' : ' WHERE '.implode(' AND ', $conditions));
+
+    $count = db()->prepare('SELECT count(*)'.$from);
+    $count->execute($params);
+    $total = (int) $count->fetchColumn();
+
+    $perPage = min(max(1, $perPage), 50);
+    $pages = max(1, (int) ceil($total / $perPage));
+    $page = min(max(1, $page), $pages);
+
+    $stmt = db()->prepare(
+        'SELECT v.id, v.queue_number, v.queue_date, v.status, v.created_at,
+                v.complaint, v.served_at, v.completed_at, v.cancelled_at,
+                s.id AS service_id, s.name AS service_name, s.queue_prefix,
+                p.full_name, p.identity_number, p.identity_type'
+        .$from
+        .' ORDER BY v.queue_date DESC, v.queue_number DESC
+         LIMIT :limit OFFSET :offset'
+    );
+
+    foreach ($params as $key => $value) {
+        $stmt->bindValue(':'.$key, $value);
+    }
+
+    $stmt->bindValue(':limit', $perPage, PDO::PARAM_INT);
+    $stmt->bindValue(':offset', ($page - 1) * $perPage, PDO::PARAM_INT);
+    $stmt->execute();
+
+    return [
+        'rows' => array_map(static fn (array $row): array => add_queue_code($row), $stmt->fetchAll()),
+        'total' => $total,
+        'page' => $page,
+        'pages' => $pages,
+        'per_page' => $perPage,
+    ];
+}
+
+/**
+ * One visit from any date, with its examination and doctor, for the history
+ * detail panel.
+ *
+ * staff_visit_for_input() stays today-only on purpose: the page shown after
+ * saving an examination must never reopen a visit closed on an earlier day.
+ *
+ * @return null|array<string, mixed>
+ */
+function visit_history_detail(string $visitId): ?array
+{
+    if (1 !== preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $visitId)) {
+        return null;
+    }
+
+    $stmt = db()->prepare(
+        'SELECT v.id, v.queue_number, v.queue_date, v.status, v.created_at,
+                v.complaint, v.served_at, v.completed_at, v.cancelled_at,
+                s.id AS service_id, s.name AS service_name, s.queue_prefix,
+                p.full_name, p.identity_number, p.identity_type,
+                e.diagnosis, e.treatment, e.findings, e.note,
+                d.full_name AS doctor_name
+         FROM visits v
+         JOIN services s ON s.id = v.service_id
+         JOIN patients p ON p.id = v.patient_id
+         LEFT JOIN examinations e ON e.visit_id = v.id
+         LEFT JOIN doctors d ON d.id = e.doctor_id
+         WHERE v.id = :visit'
+    );
+    $stmt->execute(['visit' => $visitId]);
+    $row = $stmt->fetch();
+
+    if (!is_array($row)) {
+        return null;
+    }
+
+    $row = add_queue_code($row);
+
+    // The shared patient partial reads doctor_on_duty. For a past visit the
+    // recorded examiner is the truth, not whoever is on duty today, so the name
+    // comes from examinations.doctor_id and stays empty when nobody examined.
+    $doctorName = (string) ($row['doctor_name'] ?? '');
+    $row['doctor_on_duty'] = '' !== $doctorName ? ['full_name' => $doctorName] : null;
+    unset($row['doctor_name']);
+
+    return $row;
+}
