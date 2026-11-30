@@ -72,8 +72,9 @@ foreach ($attendance as $medis) {
             <form action="/form" method="post">
                 <input type="hidden" name="heroform" value="<?php echo $valueform; ?>">
                 <?php echo csrf_field(); ?>
-                <button type="submit" class="w-full text-left">
-                    <div class="flex flex-col w-80 h-110 bg-cover bg-center p-4 transition-all transform hover:scale-110 hover:outline hover:outline-4 hover:outline-teal-500 hover:shadow-2xl hover:shadow-teal-700/75 shadow-md shadow-gray-500 active:scale-100"
+                <button type="submit" class="group w-full text-left">
+                    <div class="flex flex-col w-80 h-110 bg-cover bg-center p-4 transition-all transform group-enabled:hover:scale-110  group-enabled:hover:outline-4 
+                    group-enabled:hover:outline-teal-500 group-enabled:hover:shadow-2xl group-enabled:hover:shadow-teal-700/75 shadow-md shadow-gray-500 active:scale-100"
                         style="background-image: linear-gradient(180deg, rgba(102,102,102,0) 50.48%, rgba(0,0,0,0.7) 78.85%), url('<?php echo $imageform; ?>');">
                         <div class="mt-auto">
                             <h3 class="text-4xl font-bold m-2 text-white"><?php echo $nameform; ?></h3>

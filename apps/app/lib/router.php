@@ -16,6 +16,7 @@ declare(strict_types=1);
  * Safety: only files discovered by glob() are ever required, so a user-supplied
  * path can never reach the filesystem.
  */
+
 final class Router
 {
     /** @var array<string, array<string, array{handler: callable, middleware: list<string>}>> */
@@ -41,7 +42,9 @@ final class Router
 
         return $this->pathExists($path)
             ? new Response('405 Method Not Allowed', 405)
-            : new Response(view('errors', ['code' => 404]), 404);
+            : new Response(view('errors', [
+                'code' => 404,
+                ]), 404);
     }
 
     private function load(): void
