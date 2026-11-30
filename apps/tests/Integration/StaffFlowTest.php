@@ -872,11 +872,20 @@ final class StaffFlowTest extends DatabaseTestCase
     /** A second connection so two transactions can overlap. */
     private function newConnection(): \PDO
     {
-        return new \PDO(
+        $pdo = new \PDO(
             (string) \env('DB_DSN'),
             (string) \env('DB_USER'),
             (string) \env('DB_PASSWORD'),
             [\PDO::ATTR_ERRMODE => \PDO::ERRMODE_EXCEPTION],
         );
+
+        // app_today() reads the session timezone. Without this the raw
+        // connection runs on the server default (UTC in CI) while issue paths
+        // use Asia/Jakarta, so a visit written after 17:00 UTC is stamped with
+        // tomorrow's date and advance_queue() stops seeing it.
+        $timezone = (string) (\env('APP_TIMEZONE', 'Asia/Jakarta') ?: 'Asia/Jakarta');
+        $pdo->prepare('SELECT set_config(?, ?, false)')->execute(['TimeZone', $timezone]);
+
+        return $pdo;
     }
 }
