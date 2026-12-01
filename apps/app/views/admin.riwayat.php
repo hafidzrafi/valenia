@@ -34,6 +34,12 @@ $filters = array_filter(
     static fn (string $value): bool => '' !== $value,
 );
 
+// Read by the detail modal, which only renders when $detail is set.
+$detailStatus = null !== $detail ? (string) $detail['status'] : '';
+$detailDate = null !== $detail
+    ? (new DateTimeImmutable((string) $detail['queue_date']))->format('d/m/Y')
+    : '';
+
 /** Build a link that keeps the active filters and replaces the given keys. */
 $linkTo = static function (array $override) use ($filters): string {
     $params = array_filter(
@@ -135,47 +141,76 @@ $windowEnd = min($pages, $page + 2);
                            scroll position survive; the plain href still opens it without JS. */ ?>
                     <div id="riwayat-modal">
                         <?php if (null !== $detail) { ?>
-                            <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4 sm:items-center"
+                            <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
                                  hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
                                  hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
                                  hx-push-url="true"
                                  hx-trigger="click[event.target===this], keyup[key=='Escape'] from:body"
                                  role="dialog" aria-modal="true" aria-label="Detail kunjungan">
-                                <div class="my-auto grid w-full max-w-[1120px] gap-6 lg:grid-cols-2 [&>section]:bg-white">
-                                    <?php
-                                    // The same partial the detail page uses, so a visit looks
-                                    // identical whether it is opened from today's queue or here.
-                                    // The closure keeps the partial's $status and $statusLabel
-                                    // from overwriting the filter state of this page.
-                                    (static function (array $visit): void {
-                                        include __DIR__.'/partials/admin-data-pasien.php';
-                                    })($detail);
-                            ?>
+                                <div class="my-auto w-full max-w-[620px]">
+                                    <section class="w-full rounded-[36px] border-2 border-white/60 bg-white px-6 py-6 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)] sm:rounded-[60px] sm:px-8 sm:py-7">
+                                        <?php /* Written out here rather than including the shared patient
+                                               partial: that partial is the whole card on /admin/periksa and
+                                               /admin/kunjungan, so changing it would move those pages too. */ ?>
+                                        <div class="mb-5 flex items-center justify-between gap-4">
+                                            <h2 class="font-display text-[28px] font-semibold leading-[34px] text-slate-900">Data Pasien</h2>
+                                            <span class="shrink-0 rounded-full px-4 py-1 text-xs font-semibold <?php echo $statusClass[$detailStatus] ?? $statusClass['menunggu']; ?>">
+                                                <?php echo e($statusLabel[$detailStatus] ?? $detailStatus); ?>
+                                            </span>
+                                        </div>
 
-                                    <section class="w-full rounded-[60px] border-2 border-white/60 bg-white/95 px-8 py-7 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)]">
-                                        <h2 class="mb-5 font-display text-[28px] font-semibold leading-[34px] text-slate-900">Hasil Pemeriksaan</h2>
-
-                                        <div class="flex flex-col gap-4 text-[13px]">
+                                        <dl class="grid grid-cols-2 gap-x-6 gap-y-4 text-[13px]">
                                             <div>
-                                                <p class="text-[11px] text-slate-500">Diagnosis / hasil pemeriksaan</p>
-                                                <p class="mt-1 font-semibold text-slate-900"><?php echo e('' !== (string) ($detail['diagnosis'] ?? '') ? (string) $detail['diagnosis'] : '-'); ?></p>
+                                                <dt class="text-xs text-slate-600">Tanggal</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e($detailDate); ?></dd>
                                             </div>
                                             <div>
-                                                <p class="text-[11px] text-slate-500">Tindakan / penanganan</p>
-                                                <p class="mt-1 font-semibold text-slate-900"><?php echo e('' !== (string) ($detail['treatment'] ?? '') ? (string) $detail['treatment'] : '-'); ?></p>
+                                                <dt class="text-xs text-slate-600">No. antrian</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e((string) ($detail['queue_code'] ?? '')); ?></dd>
                                             </div>
                                             <div>
-                                                <p class="text-[11px] text-slate-500">Catatan tambahan</p>
-                                                <p class="mt-1 font-semibold text-slate-900"><?php echo e('' !== (string) ($detail['note'] ?? '') ? (string) $detail['note'] : '-'); ?></p>
+                                                <dt class="text-xs text-slate-600">Nama</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e((string) $detail['full_name']); ?></dd>
+                                            </div>
+                                            <div>
+                                                <dt class="text-xs text-slate-600">NIM/NIP</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e((string) $detail['identity_number']); ?></dd>
+                                            </div>
+                                            <div>
+                                                <dt class="text-xs text-slate-600">Poli</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e((string) $detail['service_name']); ?></dd>
+                                            </div>
+                                            <div>
+                                                <dt class="text-xs text-slate-600">Keluhan</dt>
+                                                <dd class="font-semibold text-slate-900"><?php echo e((string) ($detail['complaint'] ?? '-')); ?></dd>
+                                            </div>
+                                        </dl>
+
+                                        <div class="mt-6 border-t border-teal-900/10 pt-6">
+                                            <h3 class="font-display text-[15px] font-semibold text-slate-900">Hasil Pemeriksaan</h3>
+
+                                            <div class="mt-4 flex flex-col gap-4 text-[13px]">
+                                                <div>
+                                                    <p class="text-xs text-slate-600">Diagnosis / hasil pemeriksaan</p>
+                                                    <p class="mt-1 font-medium leading-relaxed text-slate-900"><?php echo e('' !== (string) ($detail['diagnosis'] ?? '') ? (string) $detail['diagnosis'] : '-'); ?></p>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs text-slate-600">Tindakan / penanganan</p>
+                                                    <p class="mt-1 font-medium leading-relaxed text-slate-900"><?php echo e('' !== (string) ($detail['treatment'] ?? '') ? (string) $detail['treatment'] : '-'); ?></p>
+                                                </div>
+                                                <div>
+                                                    <p class="text-xs text-slate-600">Catatan tambahan</p>
+                                                    <p class="mt-1 font-medium leading-relaxed text-slate-900"><?php echo e('' !== (string) ($detail['note'] ?? '') ? (string) $detail['note'] : '-'); ?></p>
+                                                </div>
                                             </div>
                                         </div>
 
-                                        <div class="mt-6 flex justify-end">
+                                        <div class="mt-7 flex justify-end">
                                             <a href="<?php echo e($linkTo(['detail' => ''])); ?>"
                                                hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
                                                hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
                                                hx-push-url="true"
-                                               class="h-9 rounded-full bg-white px-6 text-xs font-medium text-teal-700 shadow-md transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                                               class="inline-flex h-10 items-center justify-center rounded-full border border-teal-700 px-6 text-[13px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                                                 Tutup
                                             </a>
                                         </div>
