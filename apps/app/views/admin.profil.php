@@ -19,7 +19,7 @@ $bergabung = $bergabung ?? '-';
 $loginTerakhir = $loginTerakhir ?? '-';
 $sandiOpen = null !== $error && '' !== $error;
 $nama = '' !== $namaLengkap ? $namaLengkap : $username;
-$emailNip = '' !== $email ? $email : $username;
+$emailTampil = '' !== $email ? $email : '-';
 $peran = 'admin' === $role ? 'Admin' : 'Perawat';
 
 // Inisial avatar: huruf pertama kata pertama dan kata terakhir nama (maksimal 2 huruf).
@@ -93,8 +93,12 @@ $inisial = [] === $kataNama
                                     <dd class="text-sm font-semibold text-slate-800"><?php echo e($nama); ?></dd>
                                 </div>
                                 <div>
-                                    <dt class="text-[11px] text-slate-500">Email / NIP</dt>
-                                    <dd class="text-sm font-semibold text-slate-800"><?php echo e($emailNip); ?></dd>
+                                    <dt class="text-[11px] text-slate-500">Username</dt>
+                                    <dd class="text-sm font-semibold text-slate-800"><?php echo e($username); ?></dd>
+                                </div>
+                                <div>
+                                    <dt class="text-[11px] text-slate-500">Email</dt>
+                                    <dd class="text-sm font-semibold text-slate-800"><?php echo e($emailTampil); ?></dd>
                                 </div>
                                 <div>
                                     <dt class="text-[11px] text-slate-500">Peran</dt>
@@ -151,14 +155,19 @@ $inisial = [] === $kataNama
                         <h2 id="judul-ubah-profil" class="text-2xl font-bold text-teal-700">Ubah Profil</h2>
                         <form class="mt-4 flex flex-col gap-4" @submit.prevent>
                             <div class="grid gap-3 sm:grid-cols-2">
-                                <div class="flex flex-col gap-1">
+                                <div class="flex flex-col gap-1 sm:col-span-2">
                                     <label for="ubah-nama" class="text-xs font-semibold text-slate-800">Nama lengkap</label>
                                     <input id="ubah-nama" type="text" name="nama_lengkap" value="<?php echo e($nama); ?>"
                                         class="h-9 rounded-full border border-slate-300 bg-white px-4 text-xs text-slate-700 focus:border-teal-500 focus:outline-none">
                                 </div>
                                 <div class="flex flex-col gap-1">
-                                    <label for="ubah-email" class="text-xs font-semibold text-slate-800">Email / NIP</label>
-                                    <input id="ubah-email" type="text" name="email_nip" value="<?php echo e($emailNip); ?>"
+                                    <label for="ubah-username" class="text-xs font-semibold text-slate-800">Username</label>
+                                    <input id="ubah-username" type="text" name="username" value="<?php echo e($username); ?>" readonly
+                                        class="h-9 cursor-not-allowed rounded-full border border-slate-200 bg-slate-100 px-4 text-xs text-slate-500 focus:outline-none">
+                                </div>
+                                <div class="flex flex-col gap-1">
+                                    <label for="ubah-email" class="text-xs font-semibold text-slate-800">Email <span class="font-normal text-slate-500">(opsional)</span></label>
+                                    <input id="ubah-email" type="email" name="email" value="<?php echo e($email); ?>"
                                         class="h-9 rounded-full border border-slate-300 bg-white px-4 text-xs text-slate-700 focus:border-teal-500 focus:outline-none">
                                 </div>
                             </div>
