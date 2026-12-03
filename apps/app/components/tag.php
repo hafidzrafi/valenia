@@ -5,7 +5,7 @@ $label_tag = $label_tag ?? 'Label'; // Text
 $bgColor = match ($status_tag) {
     'positive' => 'bg-emerald-500',
     'negative' => 'bg-amber-500',
-    'disabled' => 'bg-gray-400',
+    'closed' => 'bg-red-400',
     default => 'bg-gray-400' // default if disabled
 };
 ?>

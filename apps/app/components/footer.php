@@ -9,7 +9,7 @@
                 VALENIA
             </span>
         </div>
-        <div class="flex flex-col grow-0 shrink-0  h-[32px]">
+        <div class="flex flex-col grow-0 shrink-0  h-[32px] max-lg:hidden">
             <hr class="border-t-2 border-white w-full  -translate-y-2" />
             <p class="text-white">Verifikasi Antrean dan Layanan Navigasi Interaktif <br>
                 Aplikasi Poliklinik Politeknik Negeri Malang</p>
@@ -18,15 +18,14 @@
     </div>
 
 
-    <div class="absolute top-10 right-40 text-white">
+    <div class="absolute top-10 mx-auto right-40 max-lg:right-20 max-sm:top-25 text-white">
 
         <div class="flex flex-col gap-4">
             <h3 class="text-xl font-semibold">Profil</h3>
             <ul class="flex flex-col gap-2 text-base font-medium opacity-80">
-                <li><a href="#" class="hover:underline">Raja Lorem Ipsum</a></li>
-                <li><a href="#" class="hover:underline">Raja Lorem Ipsum</a></li>
-                <li><a href="#" class="hover:underline">Raja Lorem Ipsum</a></li>
-                <li><a href="#" class="hover:underline">Raja Lorem Ipsum</a></li>
+                <li><a href="/ketentuan-berobat" class="hover:underline">Ketentuan berobat</a></li>
+                <li><a href="/viewdoctor" class="hover:underline">Jadwal dokter</a></li>
+                <li><a href="/tentang-poliklinik" class="hover:underline">Tentang Poliklinik</a></li>
             </ul>
         </div>
         

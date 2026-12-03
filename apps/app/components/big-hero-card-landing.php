@@ -20,6 +20,7 @@ $page = $page ?? '';
 
         <!-- Konten Teks -->
         <div class="relative z-10 container mx-auto px-6 mt-20 text-center text-white font-display">
+            
             <h1 class=" md:text-6xl lg:text-7xl font-extrabold font-display-expanded leading-tight mb-6">
                 <?php echo $heroTitle; ?>
             </h1>
@@ -51,19 +52,20 @@ $page = $page ?? '';
 
 <?php } else { ?>
 
-    <section class="relative  md:h-screen w-full flex  items-end">
+    <section class="relative  lg:h-screen w-full flex  items-end max-lg:items-center p-20 pb-30 max-lg:justify-center">
         <!-- Background Image -->
         <img src="<?php echo $heroImage; ?>" alt="Hero Image" class="absolute inset-0 w-full h-full object-cover">
+        <img src="/images/landing-card-valenia.webp" class="absolute  w-full max-w-110 max-lg:max-w-80 max-lg:hidden translate-x-160 max-lg:translate-x-90 bottom-12 max-lg:bottom-[25%] z-10 right-1/2">
 
         <!-- Overlay Gelap  -->
         <div class="absolute inset-0 bg-black/50"></div>
 
         <!-- Konten Teks -->
-        <div class="relative z-10 ml-18 mb-30   text-left text-white">
-            <h1 class="text-8xl tracking-tight font-bold">
+        <div class="relative z-10   text-left text-white max-lg:text-center">
+            <h1 class="text-8xl max-lg:text-7xl tracking-tight font-bold">
                 <?php echo $heroTitle; ?>
             </h1>
-            <h2 class="text-6xl font-bold mb-4">
+            <h2 class="text-6xl max-lg:text-5xl font-bold mb-4">
                 <?php echo $heroDesc; ?>
             </h2>
             <p class="text-lg mb-10">
@@ -72,7 +74,7 @@ $page = $page ?? '';
 
             <!-- Tombol CTA  -->
             <?php if ($showCta) { ?>
-                <div class="flex flex-col sm:flex-row gap-4">
+                <div class="flex flex-row gap-4 max-lg:justify-center">
                     <?php if ($ctaPrimaryText) { ?>
                         <a href="<?php echo $ctaPrimaryLink; ?>" class="bg-teal-500 smooth-corners-lg  hover:bg-teal-700 text-white px-8 py-4 rounded-3xl font-bold text-lg transition-all transform hover:scale-105">
                             <?php echo $ctaPrimaryText; ?>

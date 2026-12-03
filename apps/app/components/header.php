@@ -1,20 +1,49 @@
-<div class="fixed max-lg:absolute top-0 left-1/2 -translate-x-1/2 z-50 w-[70%] max-lg:w-full max-lg:rounded-[0px] mt-6 h-20 px-8 py-4 max-lg:mt-0 max-lg:py-11 bg-gradient-to-br from-white/90 to-white/60 rounded-full shadow-md shadow-gray-500 backdrop-blur-xl flex justify-between items-center">
+<?php
+
+$services = [];
+$attendance = $attendance ?? [];
+
+foreach ($attendance as $medis) {
+    $serviceName = (string) $medis['service_name'];
+    $present = (bool) $medis['is_present'];
+    $start = null !== ($medis['start_time'] ?? null) ? substr((string) $medis['start_time'], 0, 5) : '';
+    $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
+    $hours = ('' !== $start && '' !== $end) ? $start . ' - ' . $end : '-';
+
+    // create the group the first time for each service
+    if (!isset($services[$serviceName])) {
+        $services[$serviceName] = [
+            'service_name' => $serviceName,
+            'is_available' => false,
+            'hours' => $hours,
+        ];
+    }
+
+    if ($present) {
+        $services[$serviceName]['is_available'] = true;
+        $services[$serviceName]['hours'] = $hours;
+    }
+}
+?>
+
+<div class="fixed  left-1/2 -translate-x-1/2 z-50 max-w-full lg:w-auto max-lg:bottom-0 max-lg:mb-12   mt-6 h-20 px-8 bg-gradient-to-br from-white/90 to-white/60 rounded-full shadow-md shadow-gray-500 backdrop-blur-xl flex justify-between items-center">
     <div class="flex items-center gap-3">
+
         <a href="/" class="flex flex-row gap-2">
-            <div class="size-16 relative   flex items-center justify-center">
-                <img src="/images/valenia-logo.svg" alt="Logo Perusahaan" class="w-full h-full object-contain" />
+            <div class="size-16 relative">
+                <img src="/images/valenia-logo.svg" alt="Logo Perusahaan" class=" object-contain" />
             </div>
-            <span class="text-teal-500 text-2xl font-light font-stretch:expanded font-display tracking-wider translate-y-4">
+            <span class="max-md:hidden text-teal-500 text-2xl font-light font-stretch:expanded font-display tracking-wider translate-y-4">
                 VALENIA
             </span>
         </a>
     </div>
     <div class="flex items-center gap-12 max-lg:gap-4">
         <nav class="flex items-center gap-12 max-lg:gap-0 text-black text-base font-display">
-            <a href="/" class="hover:text-teal-500 transition-colors mx-10">Beranda</a>
+            <a href="/" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors mx-8">Beranda</a>
 
             <!-- Dropdown Layanan -->
-            <div class="relative group mx-5 max-lg:mx-5"
+            <div class="relative group"
                 x-data="{open: false}"
                 @Click.outside="open = false">
                 <button class="hover:text-teal-500 transition-colors flex items-center gap-1"
@@ -31,67 +60,63 @@
 
                 <div class="absolute left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible z-50"
                     :class="open && '!opacity-100 !visible'">
-                    <div class="w-60 bg-white backdrop-blur-md rounded-2xl shadow-xl border border-white/20 py-2">
+                    <div class="w-70 bg-white backdrop-blur-md rounded-2xl shadow-xl border border-white/20 py-2">
+                        <?php foreach ($services as $service) { ?>
+                            <?php
+                            $serviceName = $service['service_name'];
+                            $isavailable = $service['is_available'];
+                            $jam = $service['hours'];
+                            $label = 'Tutup';
+                            $isDisabled = 'true';
 
-                        <form action="/form" method="post">
-                            <input type="hidden" name="heroform" value="POLI UMUM">
-                            <?php echo csrf_field(); ?>
-                            <button type="submit" class="block w-full px-4 py-2 text-left rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">
-                                Poli Umum
-                            </button>
-                        </form>
+                            if ($isavailable && '-' !== $jam) {
+                                $label = '';
+                                $isDisabled = 'false';
+                            }
 
-                        <form action="/form" method="post">
-                            <input type="hidden" name="heroform" value="POLI GIGI">
-                            <?php echo csrf_field(); ?>
-                            <button type="submit" class="block w-full px-4 py-2 text-left rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">
-                                Poli Gigi
-                            </button>
-                        </form>
+                            $formvalue = [
+                                'Poli Umum' => 'POLI UMUM',
+                                'Poli Gigi' => 'POLI GIGI',
+                                'Konseling/Psikologi' => 'KONSELING',
+                            ];
+                            $valueform = $formvalue[$serviceName] ?? '';
 
-                        <form action="/form" method="post">
-                            <input type="hidden" name="heroform" value="KONSELING">
-                            <?php echo csrf_field(); ?>
-                            <button type="submit" class="block w-full px-4 py-2 text-left rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">
-                                Konseling dan Psikologi
-                            </button>
-                        </form>
+                            $formname = [
+                                'Poli Umum' => 'Poli Umum',
+                                'Poli Gigi' => 'Poli Gigi',
+                                'Konseling/Psikologi' => 'Konseling',
+                            ];
+                            $nameform = $formname[$serviceName] ?? $serviceName;
+                            ?>
 
-                        <?php if (null !== portal_patient()) { ?>
-                            <a href="/portal-pasien" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">Cek Riwayat</a>
-                        <?php } else { ?>
-                            <a href="/form-riwayat" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">Cek Riwayat</a>
+                            <form action="/form" method="post">
+                                <input type="hidden" name="heroform" value="<?= $valueform ?>">
+                                <?php echo csrf_field(); ?>
+                                <button type="submit" class="block w-full px-4 py-2 text-left rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors disabled:bg-gray-100 disabled:rounded-none disabled:pointer-events-none "
+                                    x-data="{isDisabled: <?= $isDisabled ?>}"
+                                    :disabled="isDisabled">
+                                    <div class="w-full flex flex-row justify-between">
+                                        <?= $serviceName ?>
+                                        <span class="px-4 text-gray-400"> <?= $label ?></span>
+
+
+                                    </div>
+                                </button>
+                            </form>
+
                         <?php } ?>
-
                     </div>
                 </div>
             </div>
 
-            <!-- Dropdown Template -->
-            <div class="relative group mx-5 max-lg:mx-5"
-                x-data="{open: false}"
-                @Click.outside="open = false">
+            <div class=" w-35 flex items-center justify-center ">
 
-                <button class="hover:text-teal-500 transition-colors flex items-center gap-1"
-                    @Click="open = !open"
-                    aria-expanded="open"
-                    aria-haspopup="tree"
-                    x-bind:class="open ? 'max-lg:text-teal-500':''">
-                    Informasi
-                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 256 256" class="transition-transform duration-300 group-hover:rotate-180"
-                    :class="open ? 'max-lg:rotate-180':''"
-                    >
-                        <path d="M213.66,101.66l-80,80a8,8,0,0,1-11.32,0l-80-80A8,8,0,0,1,53.66,90.34L128,164.69l74.34-74.35a8,8,0,0,1,11.32,11.32Z"></path>
-                    </svg>
-                </button>
-                <div class="absolute left-1/2 -translate-x-1/2 pt-2 opacity-0 invisible group-hover:opacity-100 group-hover:visible  z-50"
-                    :class="open && '!opacity-100 !visible'">
-                    <div class="w-48 bg-white backdrop-blur-md rounded-2xl shadow-xl border border-white/20 py-2 ">
-                        <a href="/ketentuan-berobat" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors  ">Ketentuan Berobat</a>
-                        <a href="/viewdoctor" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors  ">Jadwal Dokter</a>
-                        <a href="/tentang-poliklinik" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors  ">Tentang Poliklinik</a>
-                    </div>
-                </div>
+                <?php if (null !== portal_patient()) { ?>
+                    <a href="/portal-pasien" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">Cek Riwayat</a>
+                <?php } else { ?>
+                    <a href="/form-riwayat" class="block px-4 py-2 rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors ">Cek Riwayat</a>
+                <?php } ?>
+
             </div>
 
         </nav>
