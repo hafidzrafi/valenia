@@ -21,7 +21,7 @@ ob_start();
     <div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
         <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
-        <div class="m-13 ml-25 absolute z-10">
+        <div class=" absolute  right-1/2 top-1/2 -translate-x-140 -translate-y-65 z-10">
             <nav class="w-70 h-10 gap-2.5 pl-2.5 flex items-center absolute smooth-corners-lg rounded-full bg-gradient-to-br from-white/80 to-white/50 border-2 border-white/50 backdrop-blur-[36.6px]" style="box-shadow: 3px 6px 5px 0 rgba(0,0,0,0.1);">
                 <ol class="flex items-center space-x-2">
                     <li>
@@ -37,7 +37,7 @@ ob_start();
         </div>
 
 
-        <div class="relative min-h-screen flex flex-col">
+        <section class="relative min-h-screen flex flex-col">
             <div class="grow flex items-center justify-center">
                 <div class="relative pointer-events-none w-280 h-88 p-10  flex flex-col smooth-corners-lg rounded-2xl bg-white">
                     <h1 class="text-6xl mb-2  font-bold tracking-tight text-slate-900"> <?php echo e($heroform); ?> </h1>
@@ -318,7 +318,7 @@ include __DIR__.'/../components/step.php'; ?>
                 </div>
 
             </div>
-        </div>
+        </section>
     </div>
 </body>
 

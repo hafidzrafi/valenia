@@ -20,7 +20,7 @@ $page = 'nonlanding';
 
 
         <div class="relative flex top-25 mb-40 items-center justify-center">
-            <svg viewBox="0 0 200 200" class="absolute opacity-30 w-100   right-[8%] bottom-[30%]">
+            <svg viewBox="0 0 200 200" class="absolute opacity-30 w-100   left-1/2 translate-x-50 bottom-[30%]">
                 <path fill="#14B8A6" d="M38.5,-50.8C50.6,-44.2,61.5,-33.9,65.6,-21.3C69.6,-8.8,66.7,6,60.3,17.8C54,29.6,44.1,38.4,33.5,45.1C22.9,51.7,11.4,56.2,-3.3,60.7C-18,65.2,-35.9,69.7,-50.1,64.2C-64.3,58.6,-74.7,43.2,-71.8,28.8C-68.9,14.5,-52.6,1.4,-44.1,-11.1C-35.6,-23.6,-35,-35.4,-28.9,-43.9C-22.9,-52.5,-11.4,-57.7,0.9,-59C13.2,-60.2,26.4,-57.4,38.5,-50.8Z" transform="translate(100 100)" />
             </svg>
             <div class="w-full max-w-4xl    flex flex-row items-center justify-center gap-18 p-8  rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20">
@@ -74,14 +74,11 @@ $page = 'nonlanding';
             </div>
         </div>
 
-        <svg viewBox="0 0 200 200" class="absolute opacity-30 w-130 h-130 left-30 -translate-y-80 z-0 rotate-30">
-            <path fill="#14B8A6" d="M32.3,-42C42.1,-30.2,50.4,-20.3,48.9,-11.3C47.4,-2.2,35.9,5.9,29,15.6C22,25.2,19.7,36.3,11.4,45.5C3.2,54.6,-10.9,61.7,-25.2,60.3C-39.4,59,-53.8,49.2,-61.1,35.7C-68.3,22.2,-68.5,5,-61.5,-6.8C-54.6,-18.5,-40.5,-25,-29,-36.5C-17.6,-48,-8.8,-64.7,1.2,-66.1C11.2,-67.6,22.4,-53.8,32.3,-42Z" transform="translate(100 100)" />
-        </svg>
+       
+        <i class="ph ph-heartbeat absolute text-7xl z-10 text-teal-500/30 left-1/2 translate-x-100 -rotate-20"></i>
+        <i class="ph ph-stethoscope absolute text-8xl z-10 text-teal-500/30 left-1/2 translate-x-115 rotate-30"></i>
 
-        <i class="ph ph-heartbeat absolute text-7xl z-10 text-teal-500/30 right-65 -rotate-20"></i>
-        <i class="ph ph-stethoscope absolute text-8xl z-10 text-teal-500/30 right-40 rotate-30"></i>
-
-        <div class="relative ml-45 mb-10">
+        <div class="relative  mb-10 mx-auto w-full max-w-6xl">
             <h2 class="  text-teal-700  text-lg font-medium">Arah Kami</h2>
             <span class=" text-teal-700  text-5xl font-black tracking-tight">Visi & Misi</span>
 

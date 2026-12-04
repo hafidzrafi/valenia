@@ -24,7 +24,7 @@ $hari = [
     <?php include __DIR__.'/../components/cursor.php'; ?>
     <?php include __DIR__.'/../components/big-hero-card-landing.php'; ?>
 
-    <div id="papan-featured" class="flex justify-center scale-90 -mt-25">
+    <div id="papan-featured" class="flex justify-center scale-90 -mt-15">
         <?php include __DIR__.'/../views/partials/papan-antrean.php'; ?>
     </div>
 
@@ -87,6 +87,13 @@ $hari = [
                     'Konseling/Psikologi' => 'ph ph-brain text-[48px]',
                 ];
                 $icons = $serviceicon[$serviceName];
+
+                 $name = [
+                    'Poli Umum' => 'Poli Umum',
+                    'Poli Gigi' => 'Poli Gigi',
+                    'Konseling/Psikologi' => 'Konseling',
+                ];
+                $poliname = $name[$serviceName];
                 ?>
 
                 <div class="flex items-center p-6 gap-6 rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105">
@@ -94,7 +101,7 @@ $hari = [
                         <i class="<?php echo $icons; ?>"></i>
                     </div>
                     <div class="flex flex-col">
-                        <h3 class="text-2xl font-bold text-gray-700"><?php echo $serviceName; ?></h3>
+                        <h3 class="text-2xl font-bold text-gray-700"><?php echo $poliname ?></h3>
                         <div class="mt-2">
                             <p class="text-sm font-semibold text-gray-500 uppercase">Jadwal Operasional</p>
                             <p class="text-lg font-medium ">Senin - Jum’at</p>
@@ -129,7 +136,7 @@ $hari = [
                     ?>
                     <div class="flex flex-col items-center overflow-hidden  gap-4 rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105  hover:border-teal-500">
 
-                        <img src="/images/placeholder.jpg" class="w-80 aspect-[4.2/4.1] object-cover border-b border-white/20">
+                        <img src="/images/guest.png" class="w-80 aspect-[4.2/4.1] object-cover border-b border-white/20">
 
                         <?php
                         $serviceColors = [

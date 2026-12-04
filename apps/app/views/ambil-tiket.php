@@ -12,7 +12,7 @@ include __DIR__.'/../components/background-img.php';
 <div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
-    <div class="mt-13 right-110   absolute">
+    <div class=" right-1/2 top-1/2 -translate-y-65 translate-x-55  absolute z-10">
         <nav class="w-85 h-10 gap-2.5 pl-2.5 flex items-center absolute smooth-corners-lg rounded-full bg-gradient-to-br from-white/90 to-white/60 border-2 border-white/50 backdrop-blur-[36.6px]" style="box-shadow: 3px 6px 5px 0 rgba(0,0,0,0.1);">
             <ol class="flex items-center space-x-2">
                 <li>

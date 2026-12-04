@@ -11,17 +11,17 @@ $page = $page ?? '';
 ?>
 
 <?php if ('nonlanding' == $page) { ?>
-    <section class="relative  md:h-[60vh] w-full flex items-center justify-center">
+    <section class="relative  md:h-[78vh] w-full flex items-end justify-center">
         <!-- Background Image -->
         <img src="<?php echo $heroImage; ?>" alt="Hero Image" class="absolute inset-0 w-full h-full object-cover">
 
         <!-- Overlay Gelap  -->
         <div class="absolute inset-0 bg-black/50"></div>
 
-        <!-- Konten Teks -->
-        <div class="relative z-10 container mx-auto px-6 mt-20 text-center text-white font-display">
+        <img src="/images/head-valenia.webp" class="absolute w-full max-w-sm -translate-y-44 max-lg:-translate-y-60">
+        <div class="relative z-10 mx-auto px-6 my-14  text-center text-white font-display">
             
-            <h1 class=" md:text-6xl lg:text-7xl font-extrabold font-display-expanded leading-tight mb-6">
+            <h1 class=" md:text-6xl lg:text-7xl font-extrabold font-display-expanded leading-tight">
                 <?php echo $heroTitle; ?>
             </h1>
             <p class="text-lg md:text-2xl max-w-3xl mx-auto mb-10 opacity-90">

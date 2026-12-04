@@ -26,6 +26,7 @@
                 <li><a href="/ketentuan-berobat" class="hover:underline">Ketentuan berobat</a></li>
                 <li><a href="/viewdoctor" class="hover:underline">Jadwal dokter</a></li>
                 <li><a href="/tentang-poliklinik" class="hover:underline">Tentang Poliklinik</a></li>
+                 <li><a href="/livepublic" class="hover:underline">Live antrean</a></li>
             </ul>
         </div>
         
