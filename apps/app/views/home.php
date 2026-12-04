@@ -80,11 +80,11 @@ ob_start();
                 :class="shown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-12'"
                 class="flex flex-col justify-start items-center absolute top-50 gap-7.75 opacity-100 translate-y-0 transition-all duration-1000 ease-out">
                 <p
-                    class="self-stretch text-8xl font-bold text-center font-display-expanded tracking-wider text-white">
+                    class="self-stretch text-8xl max-lg:text-5xl font-bold text-center font-display-expanded tracking-wider text-white">
                     VALENIA
                 </p>
                 <p
-                    class="grow-0 shrink-0 w-[60%] h-[78px] text-xl text-center text-white max-lg:text-base">
+                    class="grow-0 shrink-0 px-60 max-lg:px-10 text-xl max-lg:text-base text-center text-white max-lg:text-base">
                     Verifikasi Antrean dan Layanan Navigasi Interaktif Aplikasi Poliklinik Politeknik Negeri
                     Malang. Memberikan kemudahan akses layanan kesehatan yang cepat, terintegrasi, dan efisien
                     bagi seluruh civitas akademika.
@@ -110,15 +110,15 @@ ob_start();
         <section class="relative  w-full max-w-7xl mx-auto  p-20 flex flex-col md:flex-row items-center  gap-15 mb-16">
 
 
-            <div class="text-left   rounded-4xl">
-                <h2 class="text-4xl font-bold tracking-tight text-teal-700 mb-3">
+            <div class="text-left   rounded-4xl max-lg:text-center">
+                <h2 class="text-4xl max-lg:text-2xl font-bold tracking-tight text-teal-700 mb-3">
                     Berobat Cuma 3 Langkah
                 </h2>
-                <p class="text-lg   text-slate-900 leading-relaxed">
-                    Daftar online, pantau antrean real-time, dan periksa tanpa <br> perlu nunggu lama
+                <p class="text-lg w-full max-w-xl max-lg:mx-auto max-lg:max-w-sm text-slate-900 leading-relaxed">
+                    Daftar online, pantau antrean real-time, dan periksa tanpa perlu nunggu lama
                 </p>
 
-                <div class="flex h-41 gap-5 mt-10">
+                <div class="flex h-41 gap-5 mt-10 max-lg:scale-70">
 
                     <!-- Antrean Online -->
                     <div
@@ -181,25 +181,22 @@ ob_start();
 
 
 
-        <section class="relative w-full max-w-7xl mx-auto  flex-shrink-0 pl-20 mb-6">
-            <h2 class="text-4xl font-bold tracking-tight text-teal-700 mb-3">
+        <section class="relative w-full max-w-7xl mx-auto  pl-20 mb-6 max-lg:mb-0 max-lg:pl-0 max-lg:text-center">
+            <h2 class="text-4xl  max-lg:text-2xl font-bold tracking-tight text-teal-700 mb-3">
                 Antrean Real Time
             </h2>
-            <p class="text-lg   text-slate-900 leading-relaxed">
+            <p class="text-lg max-lg:text-base   text-slate-900 leading-relaxed">
                 Data diperbarui langsung dari loket Poliklinik
             </p>
         </section>
 
-        <div class="relative flex justify-center  pb-4 scale-85 max-lg:scale-65">
-            <svg viewBox="0 0 200 200" class="absolute w-90 left-[0%] top-[45%] opacity-25">
-                <path fill="#14B8A6" d="M30.4,-50.6C43.3,-45.1,60.6,-45,65.3,-37.5C70,-29.9,62.3,-15,57.7,-2.6C53.1,9.7,51.7,19.3,50.5,33.1C49.3,46.8,48.4,64.5,40,70.7C31.7,77,15.8,71.7,3.5,65.7C-8.9,59.7,-17.8,53,-26.4,46.9C-35,40.8,-43.3,35.3,-54.1,27.6C-65,19.8,-78.4,9.9,-77.1,0.8C-75.8,-8.4,-59.7,-16.8,-49.1,-24.9C-38.4,-32.9,-33.1,-40.5,-25.8,-49.2C-18.5,-57.9,-9.3,-67.7,-0.3,-67.2C8.7,-66.7,17.4,-56,30.4,-50.6Z" transform="translate(100 100)" />
-            </svg>
+        <div class="relative flex justify-center  pb-4 scale-85 max-lg:scale-60 max-lg:-mt-30">
             <?php include __DIR__.'/../components/live-antrean.php'; ?>
         </div>
 
 
 
-        <section aria-labelledby="layanan-heading" class="mt-32 w-full relative flex flex-col items-center px-4 pb-24">
+        <section aria-labelledby="layanan-heading" class="mt-32 max-lg:mt-0 w-full relative flex flex-col items-center px-4 pb-24">
 
             <div class="pointer-events-none absolute inset-0 text-teal-700/50 max-lg:hidden" aria-hidden="true">
 
@@ -214,7 +211,7 @@ ob_start();
 
 
             <section class="w-full text-center">
-                <h2 id="layanan-heading" class="mb-4 text-6xl font-black font-display-expanded text-center text-teal-700">
+                <h2 id="layanan-heading" class="mb-4 text-6xl max-lg:text-5xl font-black font-display-expanded text-center text-teal-700">
                     Layanan Kesehatan
                 </h2>
                 <p class=" text-lg text-slate-900 opacity-90">

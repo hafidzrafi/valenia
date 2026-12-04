@@ -15,14 +15,14 @@ $error = $error ?? null;
 ob_start();
 ?>
 
-<?php include __DIR__.'/../components/cursor.php'; ?>
+<?php include __DIR__ . '/../components/cursor.php'; ?>
 
 <body>
-    <div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
+    <div class="relative bg-cover bg-center bg-no-repeat overflow-hidden" style="background-image: url('/images/background.png');">
         <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
-        <div class=" absolute  right-1/2 top-1/2 -translate-x-140 -translate-y-65 z-10">
-            <nav class="w-70 h-10 gap-2.5 pl-2.5 flex items-center absolute smooth-corners-lg rounded-full bg-gradient-to-br from-white/80 to-white/50 border-2 border-white/50 backdrop-blur-[36.6px]" style="box-shadow: 3px 6px 5px 0 rgba(0,0,0,0.1);">
+        <div class="absolute right-1/2 top-1/2 -translate-x-140 -translate-y-60 z-10 max-lg:fixed max-lg:inset-x-0 max-lg:top-auto max-lg:bottom-30 max-lg:translate-x-0 max-lg:translate-y-0 max-lg:flex max-lg:justify-center max-lg:z-40">
+            <nav class="w-70 h-10 gap-2.5 pl-2.5 flex items-center absolute max-lg:relative smooth-corners-lg rounded-full bg-gradient-to-br from-white/80 to-white/50 border-2 border-white/50 backdrop-blur-[36.6px]" style="box-shadow: 3px 6px 5px 0 rgba(0,0,0,0.1);">
                 <ol class="flex items-center space-x-2">
                     <li>
                         <a href="/" class="text-gray-500 hover:text-teal-500 hover:underline"
@@ -39,7 +39,7 @@ ob_start();
 
         <section class="relative min-h-screen flex flex-col">
             <div class="grow flex items-center justify-center">
-                <div class="relative pointer-events-none w-280 h-88 p-10  flex flex-col smooth-corners-lg rounded-2xl bg-white">
+                <div class="relative pointer-events-none w-280 h-88 p-10 max-lg:hidden  flex flex-col smooth-corners-lg rounded-2xl bg-white">
                     <h1 class="text-6xl mb-2  font-bold tracking-tight text-slate-900"> <?php echo e($heroform); ?> </h1>
                     <p class=" text-base text-black mb-10">Masukkan NIM atau NIP, tanggal lahir dan keluhan <br>
                         yang dialami pada form berikut</p>
@@ -80,18 +80,18 @@ ob_start();
                         <div class="flex justify-center items-center">
                             <?php
                             $status_step = 'current';
-$step_text = '1';
+                            $step_text = '1';
 
-include __DIR__.'/../components/step.php'; ?>
+                            include __DIR__ . '/../components/step.php'; ?>
                         </div>
                         <span class=" w-[3px] h-[50px] bg-gray-500"></span>
 
                         <div class="flex justify-center items-center">
                             <?php
-$status_step = 'wait';
-$step_text = '2';
+                            $status_step = 'wait';
+                            $step_text = '2';
 
-include __DIR__.'/../components/step.php'; ?>
+                            include __DIR__ . '/../components/step.php'; ?>
 
 
 
@@ -100,10 +100,10 @@ include __DIR__.'/../components/step.php'; ?>
 
                         <div class=" flex justify-center items-center">
                             <?php
-$status_step = 'wait';
-$step_text = '3';
+                            $status_step = 'wait';
+                            $step_text = '3';
 
-include __DIR__.'/../components/step.php'; ?>
+                            include __DIR__ . '/../components/step.php'; ?>
 
                         </div>
 
@@ -113,7 +113,7 @@ include __DIR__.'/../components/step.php'; ?>
 
                 </div>
 
-                <div class="absolute left-1/2 translate-x-30">
+                <div class="absolute left-1/2 translate-x-30 max-lg:translate-x-0 max-lg:left-0 max-lg:flex max-lg:justify-center max-lg:relative max-lg:scale-78">
                     <div
                         class="w-115 min-h-130 h-auto pb-14 rounded-4xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-[10px]"
                         style="box-shadow: -10px 15px 10px 0 rgba(0,0,0,0.1);">
@@ -326,5 +326,5 @@ include __DIR__.'/../components/step.php'; ?>
 <?php
 $content = ob_get_clean();
 
-include __DIR__.'/../views/layout.php';
+include __DIR__ . '/../views/layout.php';
 ?>
