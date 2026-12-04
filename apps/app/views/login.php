@@ -32,11 +32,11 @@
 
                 <div class="flex flex-col gap-1.5">
                     <label for="username" class="text-[11px] font-semibold uppercase tracking-wide text-slate-800">
-                        Email / STR
+                        Username atau Email
                     </label>
                     <input id="username" type="text" name="username" required autocomplete="username"
                         value="<?php echo e($username ?? ''); ?>"
-                        placeholder="xxxx - xxxx - xxxx"
+                        placeholder="Masukkan username atau email"
                         class="w-full rounded-full border-[1.5px] border-slate-500 bg-transparent px-4 py-2.5
                                text-sm text-slate-700 placeholder:text-slate-400
                                focus:border-teal-500 focus:outline-none">
