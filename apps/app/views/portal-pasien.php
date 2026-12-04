@@ -42,7 +42,7 @@ $statusMap = [
     'dilayani' => ['negative', 'Dilayani'],
     'selesai' => ['positive', 'Selesai'],
     'batal' => ['disabled', 'Dibatalkan'],
-    'closed' =>['closed', 'Terlambat'],
+    'closed' => ['closed', 'Terlambat'],
     'expired' => ['disabled', 'Kedaluwarsa'],
 ];
 
@@ -312,21 +312,42 @@ $page = 'nonlanding';
                     <p class="text-sm mt-4 text-black text-center">Klik salah satu riwayat untuk melihat detail.</p>
                 <?php } ?>
 
-                <div class="flex flex-row items-center justify-center gap-4">
+                <div class="flex flex-row items-center justify-center gap-4"
+                    x-data="{ open: false }">
 
                     <?php if (null !== $selected && 'menunggu' === $selectedStatus && $selectedIsActive) { ?>
-                        <form method="POST" action="/portal-batal"
-                            onsubmit="return confirm('Batalkan antrean ini?')">
-                            <?php echo csrf_field(); ?>
-                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
-                            <button type="submit" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white">
-                                <p class="font-medium ">Batal</p>
-                            </button>
-                        </form>
+                        <button type="button" class="w-[105px] h-[40px] font-medium mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white"
+                            @click="open = !open"
+                            :aria-expanded="open"
+                            aria-haspopup="true">
+                            Batal
+                        </button>
+                        <template x-teleport="body">
+                            <div class="fixed inset-0 z-50 opacity-0 invisible transition-all duration-200 flex items-center justify-center bg-black/70 backdrop-blur-2xl"
+                                :class="open && 'opacity-100! visible!'">
+                                <div class="relative w-full max-w-lg h-80 rounded-4xl bg-white overflow-hidden flex flex-col items-center">
+                                    <h1 class="text-5xl font-bold tracking-tight py-8 text-red-500">Batalkan Antrean?</h1>
+                                    <p class="text-base text-center px-8">Apakah Anda yakin ingin membatalkan antrean ini? Tindakan ini tidak dapat dibatalkan dan nomor antrean Anda akan otomatis terhapus dari sistem.</p>
+                                    <div class="flex flex-row items-center justify-center gap-4 mt-6">
+                                        <button type="button" class="w-34 h-14 mt-6 rounded-full border-2 border-teal-500 bg-white/80 text-teal-500 flex items-center justify-center hover:bg-teal-500 hover:text-white"
+                                            @click="open = !open">Batal</button>
+
+                                        <form method="POST" action="/portal-batal">
+                                            <?php echo csrf_field(); ?>
+                                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
+                                            <button type="submit" class="w-34 h-14 mt-6 smooth-corners-md rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-700">
+                                                <p class="font-medium">Lanjutkan</p>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
                     <?php } ?>
 
                     <?php if (null !== $selectedQrSvg) { ?>
-                        <a href="/muncul-qr?download=1" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-700">
+                        <a href="/muncul-qr?download=1" class="w-[105px] h-[40px] mt-6 rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-700">
                             <p class="font-medium text-white">Unduh</p>
                             <i class="ph ph-download-simple text-white text-[18px]"></i>
                         </a>
@@ -368,3 +389,24 @@ $page = 'nonlanding';
         sessionStorage.setItem('scrollpos', window.scrollY);
     });
 </script>
+
+<?php
+/*
+
+save code for make a modal
+
+<?php if (null !== $selected && 'menunggu' === $selectedStatus && $selectedIsActive) { ?>
+                        <form method="POST" action="/portal-batal"
+                            onsubmit="return confirm('Batalkan antrean ini?')">
+                            <?php echo csrf_field(); ?>
+                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
+                            <button type="submit" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white">
+                                <p class="font-medium ">Batal</p>
+                            </button>
+                        </form>
+                    <?php } ?>
+
+*/
+
+
+?>
