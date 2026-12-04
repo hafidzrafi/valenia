@@ -19,9 +19,9 @@ $statusLabel = [
 
     <div class="smooth-corners-sm w-full overflow-x-auto bg-[#f0fffb] pb-[7px] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
         style="border-radius: 24px;">
-        <table class="ml-[27px] w-[calc(100%-27px)] min-w-[760px] table-fixed border-collapse text-left text-[13px] text-black">
+        <table class="ml-[27px] w-[calc(100%-27px)] table-fixed border-collapse text-left text-[13px] text-black">
             <colgroup>
-                <col style="width:142px"><col style="width:210px"><col style="width:271px"><col style="width:154px"><col>
+                <col class="w-[9%]"><col class="w-[22%]"><col class="w-[21%]"><col class="w-[22%]"><col class="w-[26%]">
             </colgroup>
             <thead>
                 <tr class="h-[45px] border-b border-slate-800 align-top text-[19px] font-light leading-[26px] text-[#555]">
