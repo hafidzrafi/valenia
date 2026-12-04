@@ -8,7 +8,7 @@ foreach ($attendance as $medis) {
     $present = (bool) $medis['is_present'];
     $start = null !== ($medis['start_time'] ?? null) ? substr((string) $medis['start_time'], 0, 5) : '';
     $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
-    $hours = ('' !== $start && '' !== $end) ? $start . ' - ' . $end : '-';
+    $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
 
     // create the group the first time for each service
     if (!isset($services[$serviceName])) {
@@ -90,14 +90,14 @@ foreach ($attendance as $medis) {
                             ?>
 
                             <form action="/form" method="post">
-                                <input type="hidden" name="heroform" value="<?= $valueform ?>">
+                                <input type="hidden" name="heroform" value="<?php echo $valueform; ?>">
                                 <?php echo csrf_field(); ?>
                                 <button type="submit" class="block w-full px-4 py-2 text-left rounded-3xl hover:bg-teal-50 hover:text-teal-500 transition-colors disabled:bg-gray-100 disabled:rounded-none disabled:pointer-events-none "
-                                    x-data="{isDisabled: <?= $isDisabled ?>}"
+                                    x-data="{isDisabled: <?php echo $isDisabled; ?>}"
                                     :disabled="isDisabled">
                                     <div class="w-full flex flex-row justify-between">
-                                        <?= $serviceName ?>
-                                        <span class="px-4 text-gray-400"> <?= $label ?></span>
+                                        <?php echo $serviceName; ?>
+                                        <span class="px-4 text-gray-400"> <?php echo $label; ?></span>
 
 
                                     </div>

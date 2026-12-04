@@ -25,7 +25,7 @@ return [
                 $query['visit'] = $visit;
             }
 
-            return redirect('/portal-pasien?' . http_build_query($query));
+            return redirect('/portal-pasien?'.http_build_query($query));
         }
 
         return view('portal-pasien', [

@@ -9,10 +9,10 @@ include __DIR__.'/../components/background-img.php';
 ?>
 <?php include __DIR__.'/../components/cursor.php'; ?>
 
-<div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
+<div class="relative bg-cover bg-center bg-no-repeat overflow-hidden" style="background-image: url('/images/background.png');">
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
-    <div class=" right-1/2 top-1/2 -translate-y-65 translate-x-55  absolute z-10">
+    <div class=" right-1/2 top-1/2 -translate-y-65 translate-x-55  absolute z-10 max-lg:fixed max-lg:inset-x-0 max-lg:top-auto max-lg:bottom-35 max-lg:translate-x-0 max-lg:translate-y-0 max-lg:flex max-lg:justify-center max-lg:z-40">
         <nav class="w-85 h-10 gap-2.5 pl-2.5 flex items-center absolute smooth-corners-lg rounded-full bg-gradient-to-br from-white/90 to-white/60 border-2 border-white/50 backdrop-blur-[36.6px]" style="box-shadow: 3px 6px 5px 0 rgba(0,0,0,0.1);">
             <ol class="flex items-center space-x-2">
                 <li>
@@ -38,7 +38,7 @@ include __DIR__.'/../components/background-img.php';
 
     <div class="relative min-h-screen flex flex-col">
         <div class="grow flex items-center justify-center">
-            <div class="w-280 h-88  flex flex-col smooth-corners-lg rounded-2xl bg-white">
+            <div class="w-280 h-88  flex flex-col smooth-corners-lg rounded-2xl bg-white max-lg:hidden">
                 <h1 class="text-[47px] pt-5 pr-15 -mb-2.5 flex justify-end font-bold text-slate-900"> AMBIL ANTREAN </h1>
                 <span class="mx-auto translate-x-78 mt-1 w-[375px] h-[5px] mb-3 flex justify-end items-center right-0 bg-slate-900"></span>
                 <p class="pr-15.5 flex justify-end text-right  text-[16px] text-black">Periksa kembali data pendaftaran, klik tombol <br>
@@ -105,7 +105,7 @@ include __DIR__.'/../components/step.php'; ?>
 
             </div>
 
-            <div class="absolute right-1/2 -translate-x-30">
+            <div class="absolute right-1/2 -translate-x-30 max-lg:translate-x-0 max-lg:right-0 max-lg:flex max-lg:justify-center max-lg:relative max-lg:scale-78">
                 <div
                     class="w-115 h-130 rounded-4xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-[10px]"
                     style="box-shadow: 10px 15px 10px 0 rgba(0,0,0,0.1);">

@@ -17,7 +17,7 @@ $ticketDate = isset($ticket['created_at']) ? date('d M Y', strtotime((string) $t
 $ticketToken = (string) ($ticket['ticket_token'] ?? '');
 $qrSvg = ticket_qr_svg($ticketToken, 180);
 ?>
-<?php include __DIR__ . '/../components/cursor.php'; ?>
+<?php include __DIR__.'/../components/cursor.php'; ?>
 
 <div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
@@ -25,7 +25,7 @@ $qrSvg = ticket_qr_svg($ticketToken, 180);
     <div class="min-h-screen flex flex-col">
         <div class="grow flex items-center justify-center">
 
-            <div class="absolute  min-h-140 p-8  rounded-4xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-[10px]"
+            <div class="absolute  min-h-140 p-8  rounded-4xl bg-gradient-to-br from-white/90 to-white/70 backdrop-blur-[10px] max-lg:scale-78"
                 style="box-shadow: 10px 15px 10px 0 rgba(0,0,0,0.1);">
                 <h1 class="text-[32px] pt-5 flex justify-center -mb-2.5 font-bold text-slate-900">Pendaftaran Berhasil!</h1>
 

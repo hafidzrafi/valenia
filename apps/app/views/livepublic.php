@@ -59,7 +59,7 @@ saving this code for now
                     hx-trigger="every 10s"
                     hx-swap="innerHTML"
                     class="mt-10">
-                    <?php include __DIR__ . '/partials/served-boards.php'; ?>
+                    <?php include __DIR__.'/partials/served-boards.php'; ?>
                 </div>
             </section>
             <h1 class=" text-3xl left-0 text-teal-700 font-bold w-full max-w-5xl mx-auto mt-4">Nomor antrean yang akan dilayani</h1>
@@ -74,7 +74,7 @@ saving this code for now
                             $status = (string) $row['status'];
                             ?>
 
-                            <?php if ($status !== 'selesai') { ?>
+                            <?php if ('selesai' !== $status) { ?>
                                 <div class="w-34 h-24  bg-white/65 rounded-3xl flex items-center justify-center">
                                     <h1 class="text-2xl font-black tracking-wide text-teal-700"><?php echo e((string) ($row['queue_code'] ?? '')); ?></h1>
                                 </div>
@@ -93,4 +93,4 @@ saving this code for now
     </div>
 </div>
 
-<?php include __DIR__ . '/../components/cursor.php'; ?>
+<?php include __DIR__.'/../components/cursor.php'; ?>
