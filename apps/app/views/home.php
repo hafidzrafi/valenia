@@ -227,19 +227,19 @@ ob_start();
             </div>
         </section>
 
-        <section class="flex flex-row relative px-18 w-full py-10 mt-10 mx-auto gap-20 mx-auto  bg-slate-900/70 items-center justify-center">
+        <section class="flex flex-row max-md:flex-col relative px-18 max-md:px-8 w-full py-10 mt-10 mx-auto gap-20 mx-auto  bg-slate-900/70 items-center justify-center">
             <!-- Card Section -->
             <div>
-                <div class="card w-100 h-85 bg-[url(/images/poliklinikhome.webp)] bg-cover bg-center rounded-2xl">
+                <div class="card w-100 h-85 max-md:scale-85 max-md:h-75 bg-[url(/images/poliklinikhome.webp)] bg-cover bg-center rounded-2xl">
                 </div>
             </div>
 
             <!-- About Section -->
             <section class="flex flex-col gap-4 items-end">
-                <h2 id="tentang-heading" class="w-full text-8xl font-black  text-right text-white">
+                <h2 id="tentang-heading" class="w-full text-8xl font-black  text-right text-white max-md:text-5xl max-md:text-center">
                     Tentang Kami
                 </h2>
-                <p class="text-base text-right text-white pb-40 max-w-xl">
+                <p class="text-base text-right text-white pb-40 max-w-xl max-md:text-center">
                     Poliklinik Politeknik Negeri Malang adalah unit layanan kesehatan di lingkungan kampus yang menjaga kesehatan seluruh civitas akademika. Kami menyediakan layanan pemeriksaan, pengobatan, dan konsultasi yang profesional, terjangkau, dan mengutamakan kenyamanan pasien.
                 </p>
             </section>

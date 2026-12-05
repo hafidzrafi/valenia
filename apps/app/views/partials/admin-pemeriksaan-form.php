@@ -5,7 +5,7 @@
 $input = $input ?? [];
 ?>
 <section
-    class="w-full max-w-[560px] rounded-[60px] border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
+    class="w-full max-w-[560px] rounded-4xl border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
     <h2 class="mb-1 text-center font-display text-[28px] font-semibold leading-[34px] text-slate-900">
         Hasil Pemeriksaan
     </h2>

@@ -21,7 +21,7 @@
     <div class="px-6 sm:px-8 pb-6 lg:p-0 lg:absolute lg:top-10 mx-auto lg:right-20 xl:right-40 max-lg:mx-0 text-white">
 
         <div class="flex flex-col gap-3 lg:gap-4">
-            <h3 class="text-lg lg:text-xl font-semibold">Profil</h3>
+            <h3 class="text-lg lg:text-xl font-semibold">Informasi</h3>
             <ul class="flex flex-row flex-wrap gap-x-6 gap-y-2 lg:flex-col lg:gap-2 text-sm lg:text-base font-medium opacity-80">
                 <li><a href="/ketentuan-berobat" class="hover:underline">Ketentuan berobat</a></li>
                 <li><a href="/viewdoctor" class="hover:underline">Jadwal dokter</a></li>

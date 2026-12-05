@@ -22,7 +22,7 @@ $statusLabel = [
 $status = (string) $visit['status'];
 $date = new DateTimeImmutable((string) $visit['queue_date']);
 ?>
-<section class="w-full max-w-[560px] rounded-[60px] border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
+<section class="w-full max-w-[560px] rounded-4xl border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
     <div class="mb-5 flex items-center justify-between gap-4">
         <h2 class="font-display text-[28px] font-semibold leading-[34px] text-slate-900">Data Pasien</h2>
         <span class="rounded-full px-4 py-1 text-[11px] font-semibold <?php echo $statusClass[$status] ?? $statusClass['menunggu']; ?>">

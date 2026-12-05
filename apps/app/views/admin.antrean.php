@@ -7,7 +7,7 @@ $active = 'antrian';
 $token = $token ?? '';
 $role = $role ?? 'admin';
 $headerTitle = 'Antrean Poliklinik';
-$adminNama = 'Petugas '.ucfirst($role);
+$adminNama = 'Petugas ' . ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 
 $statusClass = [
@@ -25,13 +25,14 @@ $statusLabel = [
 ];
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row" x-data="{ confirmForm: null, confirmCode: '', cancelForm: null, cancelCode: '' }">
-    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
 
-    <div class="flex min-h-screen min-w-0 flex-1 flex-col"
-        style="background: radial-gradient(circle at 85% 15%, rgba(160,215,205,0.7) 0%, transparent 50%), linear-gradient(135deg, #a9dcb0 0%, #88cebb 50%, #3fa896 100%);">
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
+        style="background-image: url('/images/background.png');">
+        <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
-        <div class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__.'/../components/admin-header.php'; ?>
+        <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
+            <?php include __DIR__ . '/../components/admin-header.php'; ?>
 
             <main class="mt-[21px]">
                 <?php if (null !== ($flash ?? null) && '' !== $flash) { ?>
@@ -42,7 +43,7 @@ $statusLabel = [
 
 
                 <div class="flex flex-row items-center justify-between">
-                    <p class="text-sm text-white/80">
+                    <p class="text-sm text-slate-800">
                         Tekan "Panggil berikutnya" untuk memulai layanan. Papan diperbarui otomatis setiap 5 detik.
                     </p>
 
@@ -171,19 +172,23 @@ $statusLabel = [
                     hx-trigger="every 5s"
                     hx-swap="innerHTML"
                     class="mt-6">
-                    <?php include __DIR__.'/partials/queue-boards.php'; ?>
+                    <?php include __DIR__ . '/partials/queue-boards.php'; ?>
                 </div>
 
 
                 <section class="font-sans" x-data="{ }">
-                    <h2 class="mb-[22px] ml-3 mt-7 font-display text-[22px] font-semibold leading-[30px] text-white">Daftar Antrian</h2>
+                    <h2 class="mb-[22px] ml-3 mt-7 font-display text-[22px] font-semibold leading-[30px] text-teal-700">Daftar Antrian</h2>
 
                     <div class="smooth-corners-sm w-full overflow-x-auto bg-[#f0fffb] pb-[7px] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
                         style="border-radius: 24px;">
                         <table class="ml-[27px] w-[calc(100%-27px)] min-w-[820px] table-fixed border-collapse text-left text-[13px] text-black">
                             <colgroup>
-                                <col style="width:122px"><col style="width:150px"><col style="width:170px">
-                                <col style="width:100px"><col style="width:120px"><col style="width:180px">
+                                <col style="width:122px">
+                                <col style="width:150px">
+                                <col style="width:170px">
+                                <col style="width:100px">
+                                <col style="width:120px">
+                                <col style="width:180px">
                             </colgroup>
                             <thead>
                                 <tr class="h-[45px] border-b border-slate-800 align-top text-[19px] font-light leading-[26px] text-[#555]">
@@ -207,9 +212,9 @@ $statusLabel = [
                                     $status = (string) $row['status'];
                                     $label = $statusLabel[$status] ?? $status;
                                     $pillClass = $statusClass[$status] ?? $statusClass['menunggu'];
-                                    $formId = 'serve-'.$row['id'];
-                                    $cancelId = 'cancel-'.$row['id'];
-                                    $detailUrl = '/admin/kunjungan?visit='.rawurlencode((string) $row['id']);
+                                    $formId = 'serve-' . $row['id'];
+                                    $cancelId = 'cancel-' . $row['id'];
+                                    $detailUrl = '/admin/kunjungan?visit=' . rawurlencode((string) $row['id']);
                                     ?>
                                     <tr class="h-[54px] border-b border-slate-800 last:border-b-0">
                                         <td class="pl-2.5">
@@ -321,12 +326,13 @@ $statusLabel = [
                     </div>
                 </div>
 
-                <p class="mt-6 text-sm text-white/80">
+                <p class="mt-6 text-sm text-teal-700">
                     <a href="/admin" class="underline">&larr; Kembali ke dashboard</a>
                 </p>
             </main>
         </div>
 
-        <?php include __DIR__.'/../components/admin-footer.php'; ?>
+        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
     </div>
+</div>
 </div>

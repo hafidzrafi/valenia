@@ -10,7 +10,7 @@
 $active = 'riwayat';
 $role = $role ?? 'admin';
 $headerTitle = 'Riwayat Kunjungan';
-$adminNama = 'Petugas '.ucfirst($role);
+$adminNama = 'Petugas ' . ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 
 $statusClass = [
@@ -31,7 +31,7 @@ $statusLabel = [
 
 $filters = array_filter(
     ['q' => $search, 'poli' => $serviceId, 'status' => $status],
-    static fn (string $value): bool => '' !== $value,
+    static fn(string $value): bool => '' !== $value,
 );
 
 // Read by the detail modal, which only renders when $detail is set.
@@ -44,10 +44,10 @@ $detailDate = null !== $detail
 $linkTo = static function (array $override) use ($filters): string {
     $params = array_filter(
         array_merge($filters, $override),
-        static fn (string $value): bool => '' !== $value,
+        static fn(string $value): bool => '' !== $value,
     );
 
-    return '/admin/riwayat'.([] === $params ? '' : '?'.http_build_query($params));
+    return '/admin/riwayat' . ([] === $params ? '' : '?' . http_build_query($params));
 };
 
 $fieldClass = 'h-11 rounded-full border border-white/70 bg-white/80 px-4 text-[13px] text-slate-800 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
@@ -65,13 +65,14 @@ $windowStart = max(1, $page - 2);
 $windowEnd = min($pages, $page + 2);
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row">
-    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
 
-    <div class="flex min-h-screen min-w-0 flex-1 flex-col"
-         style="background: radial-gradient(circle at 85% 15%, rgba(160,215,205,0.7) 0%, transparent 50%), linear-gradient(135deg, #a9dcb0 0%, #88cebb 50%, #3fa896 100%);">
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
+        style="background-image: url('/images/background.png');">
+        <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
-        <div class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__.'/../components/admin-header.php'; ?>
+        <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
+            <?php include __DIR__ . '/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-6">
                 <?php if (null !== ($flash ?? null) && '' !== $flash) { ?>
@@ -80,28 +81,28 @@ $windowEnd = min($pages, $page + 2);
 
                 <?php /* htmx swaps only the results, so the caret never leaves the search box. The plain GET still works without JS. */ ?>
                 <form method="GET" action="/admin/riwayat" role="search"
-                      class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center"
-                      hx-get="/admin/riwayat"
-                      hx-trigger="submit"
-                      hx-target="#riwayat-hasil"
-                      hx-select="#riwayat-hasil"
-                      hx-swap="outerHTML"
-                      hx-indicator="#riwayat-hasil"
-                      hx-push-url="true">
+                    class="flex min-w-0 flex-col gap-3 sm:flex-row sm:items-center"
+                    hx-get="/admin/riwayat"
+                    hx-trigger="submit"
+                    hx-target="#riwayat-hasil"
+                    hx-select="#riwayat-hasil"
+                    hx-swap="outerHTML"
+                    hx-indicator="#riwayat-hasil"
+                    hx-push-url="true">
                     <div class="relative min-w-0 flex-1">
                         <i class="ph ph-magnifying-glass pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-[16px] text-slate-500" aria-hidden="true"></i>
                         <input type="search" name="q" value="<?php echo e($search); ?>"
-                               placeholder="Cari nama, NIM, atau NIP" aria-label="Cari kunjungan"
-                               autocomplete="off"
-                               hx-get="/admin/riwayat"
-                               hx-trigger="input changed delay:350ms"
-                               class="h-11 w-full rounded-full border border-white/70 bg-white/80 pl-11 pr-4 text-[13px] text-slate-800 placeholder:text-slate-600 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                            placeholder="Cari nama, NIM, atau NIP" aria-label="Cari kunjungan"
+                            autocomplete="off"
+                            hx-get="/admin/riwayat"
+                            hx-trigger="input changed delay:350ms"
+                            class="h-11 w-full rounded-full border border-white/70 bg-white/80 pl-11 pr-4 text-[13px] text-slate-800 placeholder:text-slate-600 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                     </div>
 
                     <?php /* hx-include keeps the search term when only a filter changes. */ ?>
                     <select name="poli" aria-label="Saring menurut poli"
-                            hx-get="/admin/riwayat" hx-trigger="change" hx-include="closest form"
-                            class="<?php echo $fieldClass; ?>">
+                        hx-get="/admin/riwayat" hx-trigger="change" hx-include="closest form"
+                        class="<?php echo $fieldClass; ?>">
                         <option value="">Semua poli</option>
                         <?php foreach ($services as $service) { ?>
                             <option value="<?php echo e((string) $service['id']); ?>"
@@ -112,8 +113,8 @@ $windowEnd = min($pages, $page + 2);
                     </select>
 
                     <select name="status" aria-label="Saring menurut status"
-                            hx-get="/admin/riwayat" hx-trigger="change" hx-include="closest form"
-                            class="<?php echo $fieldClass; ?>">
+                        hx-get="/admin/riwayat" hx-trigger="change" hx-include="closest form"
+                        class="<?php echo $fieldClass; ?>">
                         <option value="">Semua status</option>
                         <?php foreach ($statusLabel as $key => $label) { ?>
                             <option value="<?php echo e($key); ?>" <?php echo $key === $status ? 'selected' : ''; ?>>
@@ -123,13 +124,13 @@ $windowEnd = min($pages, $page + 2);
                     </select>
 
                     <button type="submit"
-                            class="h-11 shrink-0 rounded-full bg-teal-700 px-6 text-[13px] font-semibold text-white transition-colors hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                        class="h-11 shrink-0 rounded-full bg-teal-700 px-6 text-[13px] font-semibold text-white transition-colors hover:bg-teal-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                         Cari
                     </button>
 
                     <?php if ([] !== $filters) { ?>
                         <a href="/admin/riwayat"
-                           class="inline-flex h-11 shrink-0 items-center rounded-full border border-white/70 bg-white/80 px-5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                            class="inline-flex h-11 shrink-0 items-center rounded-full border border-white/70 bg-white/80 px-5 text-[13px] font-medium text-slate-700 transition-colors hover:bg-white focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                             Reset
                         </a>
                     <?php } ?>
@@ -142,11 +143,11 @@ $windowEnd = min($pages, $page + 2);
                     <div id="riwayat-modal">
                         <?php if (null !== $detail) { ?>
                             <div class="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-slate-900/40 p-4"
-                                 hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
-                                 hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
-                                 hx-push-url="true"
-                                 hx-trigger="click[event.target===this], keyup[key=='Escape'] from:body"
-                                 role="dialog" aria-modal="true" aria-label="Detail kunjungan">
+                                hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
+                                hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
+                                hx-push-url="true"
+                                hx-trigger="click[event.target===this], keyup[key=='Escape'] from:body"
+                                role="dialog" aria-modal="true" aria-label="Detail kunjungan">
                                 <div class="my-auto w-full max-w-[620px]">
                                     <section class="w-full rounded-[36px] border-2 border-white/60 bg-white px-6 py-6 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)] sm:rounded-[60px] sm:px-8 sm:py-7">
                                         <?php /* Written out here rather than including the shared patient
@@ -207,10 +208,10 @@ $windowEnd = min($pages, $page + 2);
 
                                         <div class="mt-7 flex justify-end">
                                             <a href="<?php echo e($linkTo(['detail' => ''])); ?>"
-                                               hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
-                                               hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
-                                               hx-push-url="true"
-                                               class="inline-flex h-10 items-center justify-center rounded-full border border-teal-700 px-6 text-[13px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
+                                                hx-get="<?php echo e($linkTo(['detail' => ''])); ?>"
+                                                hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
+                                                hx-push-url="true"
+                                                class="inline-flex h-10 items-center justify-center rounded-full border border-teal-700 px-6 text-[13px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600">
                                                 Tutup
                                             </a>
                                         </div>
@@ -243,7 +244,7 @@ $windowEnd = min($pages, $page + 2);
                                     <tbody>
                                         <?php foreach ($history['rows'] as $row) { ?>
                                             <?php
-                                $rowStatus = (string) $row['status'];
+                                            $rowStatus = (string) $row['status'];
                                             $rowDate = new DateTimeImmutable((string) $row['queue_date']);
                                             ?>
                                             <tr class="border-t border-white/70 transition-colors hover:bg-teal-50/40">
@@ -263,11 +264,11 @@ $windowEnd = min($pages, $page + 2);
                                                 <td class="py-3">
                                                     <div class="flex justify-end">
                                                         <a href="<?php echo e($linkTo(['detail' => (string) $row['id'], 'halaman' => (string) $page])); ?>"
-                                                           hx-get="<?php echo e($linkTo(['detail' => (string) $row['id'], 'halaman' => (string) $page])); ?>"
-                                                           hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
-                                                           hx-push-url="true"
-                                                           class="rounded-full border border-teal-700 px-4 py-1 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
-                                                           aria-label="Buka detail kunjungan <?php echo e((string) ($row['queue_code'] ?? '')); ?>">
+                                                            hx-get="<?php echo e($linkTo(['detail' => (string) $row['id'], 'halaman' => (string) $page])); ?>"
+                                                            hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
+                                                            hx-push-url="true"
+                                                            class="rounded-full border border-teal-700 px-4 py-1 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                                                            aria-label="Buka detail kunjungan <?php echo e((string) ($row['queue_code'] ?? '')); ?>">
                                                             Detail
                                                         </a>
                                                     </div>
@@ -284,14 +285,14 @@ $windowEnd = min($pages, $page + 2);
                                 <?php if ($pages > 1) { ?>
                                     <nav class="flex items-center gap-1" aria-label="Halaman riwayat">
                                         <a href="<?php echo e($linkTo(['halaman' => (string) max(1, $page - 1)])); ?>"
-                                           class="grid size-7 place-items-center rounded-full text-slate-500 hover:bg-white <?php echo $page <= 1 ? 'pointer-events-none opacity-40' : ''; ?>"
-                                           aria-label="Halaman sebelumnya">
+                                            class="grid size-7 place-items-center rounded-full text-slate-500 hover:bg-white <?php echo $page <= 1 ? 'pointer-events-none opacity-40' : ''; ?>"
+                                            aria-label="Halaman sebelumnya">
                                             <i class="ph ph-caret-left text-[12px]" aria-hidden="true"></i>
                                         </a>
 
                                         <?php if ($windowStart > 1) { ?>
                                             <a href="<?php echo e($linkTo(['halaman' => '1'])); ?>"
-                                               class="grid size-7 place-items-center rounded-full font-semibold text-slate-600 transition-colors hover:bg-white">1</a>
+                                                class="grid size-7 place-items-center rounded-full font-semibold text-slate-600 transition-colors hover:bg-white">1</a>
                                             <?php if ($windowStart > 2) { ?>
                                                 <span class="grid size-7 place-items-center text-slate-500" aria-hidden="true">&hellip;</span>
                                             <?php } ?>
@@ -299,8 +300,8 @@ $windowEnd = min($pages, $page + 2);
 
                                         <?php for ($number = $windowStart; $number <= $windowEnd; ++$number) { ?>
                                             <a href="<?php echo e($linkTo(['halaman' => (string) $number])); ?>"
-                                               class="grid size-7 place-items-center rounded-full font-semibold transition-colors <?php echo $number === $page ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-white'; ?>"
-                                               <?php echo $number === $page ? 'aria-current="page"' : ''; ?>><?php echo $number; ?></a>
+                                                class="grid size-7 place-items-center rounded-full font-semibold transition-colors <?php echo $number === $page ? 'bg-teal-700 text-white' : 'text-slate-600 hover:bg-white'; ?>"
+                                                <?php echo $number === $page ? 'aria-current="page"' : ''; ?>><?php echo $number; ?></a>
                                         <?php } ?>
 
                                         <?php if ($windowEnd < $pages) { ?>
@@ -308,12 +309,12 @@ $windowEnd = min($pages, $page + 2);
                                                 <span class="grid size-7 place-items-center text-slate-500" aria-hidden="true">&hellip;</span>
                                             <?php } ?>
                                             <a href="<?php echo e($linkTo(['halaman' => (string) $pages])); ?>"
-                                               class="grid size-7 place-items-center rounded-full font-semibold text-slate-600 transition-colors hover:bg-white"><?php echo $pages; ?></a>
+                                                class="grid size-7 place-items-center rounded-full font-semibold text-slate-600 transition-colors hover:bg-white"><?php echo $pages; ?></a>
                                         <?php } ?>
 
                                         <a href="<?php echo e($linkTo(['halaman' => (string) min($pages, $page + 1)])); ?>"
-                                           class="grid size-7 place-items-center rounded-full text-slate-500 hover:bg-white <?php echo $page >= $pages ? 'pointer-events-none opacity-40' : ''; ?>"
-                                           aria-label="Halaman berikutnya">
+                                            class="grid size-7 place-items-center rounded-full text-slate-500 hover:bg-white <?php echo $page >= $pages ? 'pointer-events-none opacity-40' : ''; ?>"
+                                            aria-label="Halaman berikutnya">
                                             <i class="ph ph-caret-right text-[12px]" aria-hidden="true"></i>
                                         </a>
                                     </nav>
@@ -325,6 +326,7 @@ $windowEnd = min($pages, $page + 2);
             </main>
         </div>
 
-        <?php include __DIR__.'/../components/admin-footer.php'; ?>
+        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
     </div>
+</div>
 </div>
