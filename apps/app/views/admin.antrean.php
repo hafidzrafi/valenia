@@ -27,10 +27,11 @@ $statusLabel = [
 <div class="flex min-h-screen flex-col lg:flex-row" x-data="{ confirmForm: null, confirmCode: '', cancelForm: null, cancelCode: '' }">
     <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
-    <div class="flex min-h-screen min-w-0 flex-1 flex-col"
-        style="background: radial-gradient(circle at 85% 15%, rgba(160,215,205,0.7) 0%, transparent 50%), linear-gradient(135deg, #a9dcb0 0%, #88cebb 50%, #3fa896 100%);">
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
+        style="background-image: url('/images/background.png');">
+        <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
-        <div class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
+        <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
             <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px]">
@@ -176,7 +177,7 @@ $statusLabel = [
 
 
                 <section class="font-sans" x-data="{ }">
-                    <h2 class="mb-[22px] ml-3 mt-7 font-display text-[22px] font-semibold leading-[30px] text-white">Daftar Antrian</h2>
+                    <h2 class="mb-[22px] ml-3 mt-7 font-display text-[22px] font-semibold leading-[30px] text-teal-700">Daftar Antrian</h2>
 
                     <div class="smooth-corners-sm w-full overflow-x-auto bg-[#f0fffb] pb-[7px] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
                         style="border-radius: 24px;">
@@ -320,7 +321,7 @@ $statusLabel = [
                     </div>
                 </div>
 
-                <p class="mt-6 text-sm text-white/80">
+                <p class="mt-6 text-sm text-teal-700">
                     <a href="/admin" class="underline">&larr; Kembali ke dashboard</a>
                 </p>
             </main>

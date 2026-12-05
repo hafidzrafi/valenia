@@ -42,6 +42,7 @@ $statusMap = [
     'dilayani' => ['negative', 'Dilayani'],
     'selesai' => ['positive', 'Selesai'],
     'batal' => ['disabled', 'Dibatalkan'],
+    'closed' => ['closed', 'Terlambat'],
     'expired' => ['disabled', 'Kedaluwarsa'],
 ];
 
@@ -67,7 +68,7 @@ $page = 'nonlanding';
     <?php include __DIR__.'/../components/big-hero-card-landing.php'; ?>
 </div>
 
-<div class="relative  min-h-screen bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
+<div class="relative  min-h-screen bg-cover bg-center bg-no-repeat overflow-hidden" style="background-image: url('/images/background.png');">
 
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
@@ -75,9 +76,9 @@ $page = 'nonlanding';
     <?php if (null !== $flash) { ?>
         <p class="mx-auto mt-4 w-fit rounded-2xl bg-emerald-50 px-4 py-2 text-sm text-emerald-700"><?php echo e($flash); ?></p>
     <?php } ?>
-    <div class="w-full h-130 flex items-center justify-center flex-row gap-8">
+    <div class="w-full h-130 flex items-center justify-center flex-row gap-8 max-lg:flex-col max-lg:h-200 max-lg:gap-0">
         <div
-            class="w-90 h-100 smooth-corners-md rounded-4xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px] border-2 border-gray-400"
+            class=" min-h-100 pl-8 pr-8 smooth-corners-md rounded-4xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px] border-2 border-gray-400 max-lg:scale-80 max-lg:-mb-10"
             style="box-shadow: 10px 15px 10px 0 rgba(0,0,0,0.1);">
             <h1 class="text-[32px] pt-5 flex justify-center -mb-2.5 font-bold text-slate-900">Antrean Aktif</h1>
             <div class="flex flex-row justify-center items-center mt-10 gap-8">
@@ -112,7 +113,7 @@ $page = 'nonlanding';
 
 
         <div
-            class="w-130 h-100 rounded-4xl smooth-corners-md bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px] flex flex-col justify-start border-2 border-gray-400 px-12 pt-10"
+            class="w-130 h-100 rounded-4xl smooth-corners-md bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px] flex flex-col justify-start border-2 border-gray-400 px-12 pt-10 max-lg:scale-68"
             style="box-shadow: 10px 15px 10px 0 rgba(0,0,0,0.1);">
             <div class="flex w-full items-start justify-between gap-6">
                 <div class="min-w-0 pt-1">
@@ -186,13 +187,13 @@ include __DIR__.'/../components/tag.php'; ?>
         <p class="mt-6 text-sm text-white/80">Nomor yang dilayani saat ini per poli</p>
     </section>
 
-    <section aria-label="Riwayat kunjungan" class="flex flex-col relative w-full mt-0 mx-auto  bg-slate-900/70 items-center pt-12 pb-15 border-t border-white/10">
-        <h1 class="text-4xl flex justify-center font-black font-display-expanded text-white mt-5">Riwayat Kunjungan</h1>
+    <section aria-label="Riwayat kunjungan" class="flex flex-col relative w-full mt-0 mx-auto  bg-slate-900/70 items-center pt-12 pb-15 px-4 md:px-2 border-t border-white/10">
+        <h1 class="text-4xl max-sm:text-3xl text-center flex justify-center font-black font-display-expanded text-white mt-5">Riwayat Kunjungan</h1>
 
 
-        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 max-w-5xl mx-auto mt-40">
-            <div class="flex flex-col gap-3 space-y-2 col-span-2">
-                <div class="flex flex-col gap-3 items-center justify-start rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-6 shadow-sm min-h-[324px]">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-3 w-full max-w-5xl mx-auto mt-40 max-md:mt-24">
+            <div class="flex flex-col gap-3 space-y-2 md:col-span-2 min-w-0">
+                <div class="flex flex-col gap-3 items-center justify-start rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-6 max-sm:p-3 shadow-sm min-h-[324px]">
 
                     <?php if ([] === $history) { ?>
                         <p class="text-sm text-gray-600">Belum ada riwayat kunjungan.</p>
@@ -204,14 +205,14 @@ include __DIR__.'/../components/tag.php'; ?>
                         $isSelected = is_array($selected) && (string) $selected['id'] === (string) $visit['id'];
                         ?>
                         <a href="/portal-pasien?visit=<?php echo e((string) $visit['id']); ?>"
-                            class="grid grid-cols-4 items-center px-8 h-15 w-130 rounded-3xl no-underline transition-colors border bg-white shadow-[0_2px_8px_rgba(30,60,55,0.08)] <?php echo $isSelected ? 'border-teal-500 ring-1 ring-teal-500' : 'border-gray-200 hover:border-teal-400'; ?>">
+                            class="grid grid-cols-4 items-center px-8 max-md:px-4 max-md:gap-1 h-15 w-130 max-md:w-full rounded-3xl no-underline transition-colors border bg-white shadow-[0_2px_8px_rgba(30,60,55,0.08)] <?php echo $isSelected ? 'border-teal-500 ring-1 ring-teal-500' : 'border-gray-200 hover:border-teal-400'; ?>">
                             <div class="flex min-w-0 flex-col gap-0.5 leading-tight">
-                                <p class="truncate text-lg font-medium text-black"><?php echo e($visit['service_name']); ?></p>
-                                <p class="text-xs font-medium text-slate-500"><?php echo e($visit['queue_code'] ?? ''); ?></p>
+                                <p class="truncate text-lg max-sm:text-sm font-medium text-black"><?php echo e($visit['service_name']); ?></p>
+                                <p class="text-xs max-sm:text-[10px] font-medium text-slate-500"><?php echo e($visit['queue_code'] ?? ''); ?></p>
                             </div>
-                            <p class="text-sm font-medium text-black text-center"><?php echo e(date('d M Y', strtotime((string) $visit['created_at']))); ?></p>
-                            <p class="text-sm font-medium text-black text-center"><?php echo e(date('H:i', strtotime((string) $visit['created_at']))); ?> WIB</p>
-                            <div class="flex justify-end scale-90">
+                            <p class="text-sm max-sm:text-[11px] font-medium text-black text-center"><?php echo e(date('d M Y', strtotime((string) $visit['created_at']))); ?></p>
+                            <p class="text-sm max-sm:text-[11px] font-medium text-black text-center"><?php echo e(date('H:i', strtotime((string) $visit['created_at']))); ?> WIB</p>
+                            <div class="flex justify-end scale-90 max-sm:scale-75 max-sm:origin-right">
                                 <?php include __DIR__.'/../components/tag.php'; ?>
                             </div>
                         </a>
@@ -234,12 +235,12 @@ $pagerLink = static function (int $target) use ($selectedVisitId): string {
 };
 ?>
 
-                <div class="rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-4 shadow-sm flex flex-row items-center justify-center space-x-2">
+                <div class="rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-4 shadow-sm flex flex-row max-sm:flex-col items-center justify-center space-x-2 max-sm:space-x-0 max-sm:gap-3">
 
                     <input type="text" id="filter" name="filter" placeholder="Cari..."
-                        class="w-50 text-xs  text-left bg-transparent p-2 smooth-corners-lg rounded-2xl mr-8  border-[1.5px] border-gray-500 focus:outline-none focus:border-teal-500 focus:bg-teal-100/50 hover:bg-teal-100/50 ">
+                        class="w-50 max-sm:w-full text-xs  text-left bg-transparent p-2 smooth-corners-lg rounded-2xl mr-8 max-sm:mr-0  border-[1.5px] border-gray-500 focus:outline-none focus:border-teal-500 focus:bg-teal-100/50 hover:bg-teal-100/50 ">
 
-                    <div class="flex items-center space-x-2 text-sm font-medium">
+                    <div class="flex flex-wrap justify-center items-center space-x-2 max-sm:space-x-0 max-sm:gap-2 text-sm font-medium">
                         <!-- Previous button -->
                         <a
                             href="<?php echo e($pagerLink(max(1, $pagination['page'] - 1))); ?>"
@@ -274,9 +275,9 @@ $pagerLink = static function (int $target) use ($selectedVisitId): string {
 
 
 
-            <div class="flex flex-col items-center rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-4 shadow-md min-h-[400px] min-w-70">
+            <div class="flex flex-col items-center rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[20px] border border-gray-300/50 p-4 shadow-md min-h-[400px] min-w-70 max-md:min-w-0">
                 <?php [$selectedTag, $selectedLabel] = $statusMap[$selectedStatus] ?? ['disabled', 'Tidak aktif']; ?>
-                <h1 data-testid="selected-visit-service" class="text-2xl flex justify-center font-bold text-slate-900">
+                <h1 data-testid="selected-visit-service" class="text-2xl max-sm:text-xl text-center flex justify-center font-bold text-slate-900">
                     <?php echo e(null === $selected ? 'Pilih riwayat kunjungan' : $selectedService); ?>
                 </h1>
 
@@ -311,21 +312,42 @@ $pagerLink = static function (int $target) use ($selectedVisitId): string {
                     <p class="text-sm mt-4 text-black text-center">Klik salah satu riwayat untuk melihat detail.</p>
                 <?php } ?>
 
-                <div class="flex flex-row items-center justify-center gap-4">
+                <div class="flex flex-row items-center justify-center gap-4"
+                    x-data="{ open: false }">
 
                     <?php if (null !== $selected && 'menunggu' === $selectedStatus && $selectedIsActive) { ?>
-                        <form method="POST" action="/portal-batal"
-                            onsubmit="return confirm('Batalkan antrean ini?')">
-                            <?php echo csrf_field(); ?>
-                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
-                            <button type="submit" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white">
-                                <p class="font-medium ">Batal</p>
-                            </button>
-                        </form>
+                        <button type="button" class="w-[105px] h-[40px] font-medium mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white"
+                            @click="open = !open"
+                            :aria-expanded="open"
+                            aria-haspopup="true">
+                            Batal
+                        </button>
+                        <template x-teleport="body">
+                            <div class="fixed inset-0 z-50 opacity-0 invisible transition-all duration-200 flex items-center justify-center bg-black/70 backdrop-blur-2xl"
+                                :class="open && 'opacity-100! visible!'">
+                                <div class="relative w-full max-sm:w-[calc(100%-2rem)] max-w-lg h-80 max-sm:h-auto max-sm:pb-8 rounded-4xl bg-white overflow-hidden flex flex-col items-center">
+                                    <h1 class="text-5xl max-sm:text-3xl max-sm:text-center max-sm:px-4 font-bold tracking-tight py-8 text-red-500">Batalkan Antrean?</h1>
+                                    <p class="text-base text-center px-8 max-sm:px-6">Apakah Anda yakin ingin membatalkan antrean ini? Tindakan ini tidak dapat dibatalkan dan nomor antrean Anda akan otomatis terhapus dari sistem.</p>
+                                    <div class="flex flex-row items-center justify-center gap-4 mt-6">
+                                        <button type="button" class="w-34 h-14 mt-6 rounded-full border-2 border-teal-500 bg-white/80 text-teal-500 flex items-center justify-center hover:bg-teal-500 hover:text-white"
+                                            @click="open = !open">Batal</button>
+
+                                        <form method="POST" action="/portal-batal">
+                                            <?php echo csrf_field(); ?>
+                                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
+                                            <button type="submit" class="w-34 h-14 mt-6 smooth-corners-md rounded-full bg-red-500 text-white flex items-center justify-center hover:bg-red-700">
+                                                <p class="font-medium">Lanjutkan</p>
+                                            </button>
+                                        </form>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </template>
                     <?php } ?>
 
                     <?php if (null !== $selectedQrSvg) { ?>
-                        <a href="/muncul-qr?download=1" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-700">
+                        <a href="/muncul-qr?download=1" class="w-[105px] h-[40px] mt-6 rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-700">
                             <p class="font-medium text-white">Unduh</p>
                             <i class="ph ph-download-simple text-white text-[18px]"></i>
                         </a>
@@ -367,3 +389,23 @@ $pagerLink = static function (int $target) use ($selectedVisitId): string {
         sessionStorage.setItem('scrollpos', window.scrollY);
     });
 </script>
+
+<?php
+/*
+
+save code for make a modal
+
+<?php if (null !== $selected && 'menunggu' === $selectedStatus && $selectedIsActive) { ?>
+                        <form method="POST" action="/portal-batal"
+                            onsubmit="return confirm('Batalkan antrean ini?')">
+                            <?php echo csrf_field(); ?>
+                            <input type="hidden" name="visit_id" value="<?php echo e((string) $selected['id']); ?>">
+                            <button type="submit" class="w-[105px] h-[40px] mt-6 smooth-corners-md rounded-3xl border-2 border-amber-500 bg-white/80 text-amber-500 flex items-center justify-center hover:bg-amber-500 hover:text-white">
+                                <p class="font-medium ">Batal</p>
+                            </button>
+                        </form>
+                    <?php } ?>
+
+*/
+
+?>

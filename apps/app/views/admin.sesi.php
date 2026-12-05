@@ -1,4 +1,5 @@
 <?php
+
 /** @var list<array{id: string, user_id: string, username: string, role: string, ip_address: ?string, user_agent: ?string, created_at: string, last_seen_at: string, expires_at: string}> $sessions */
 /** @var null|string $current */
 /** @var string $token */
@@ -15,8 +16,18 @@ $flash = $flash ?? null;
 $error = $error ?? null;
 
 $bulan = [
-    1 => 'Jan', 2 => 'Feb', 3 => 'Mar', 4 => 'Apr', 5 => 'Mei', 6 => 'Jun',
-    7 => 'Jul', 8 => 'Agu', 9 => 'Sep', 10 => 'Okt', 11 => 'Nov', 12 => 'Des',
+    1 => 'Jan',
+    2 => 'Feb',
+    3 => 'Mar',
+    4 => 'Apr',
+    5 => 'Mei',
+    6 => 'Jun',
+    7 => 'Jul',
+    8 => 'Agu',
+    9 => 'Sep',
+    10 => 'Okt',
+    11 => 'Nov',
+    12 => 'Des',
 ];
 
 // Waktu terakhir aktif dalam zona Asia/Jakarta, contoh: "18 Nov 2026, 18.33".
@@ -62,14 +73,15 @@ $perangkat = static function (?string $ua): string {
 <div class="flex min-h-screen flex-col lg:flex-row">
     <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
-    <div class="flex min-h-screen min-w-0 flex-1 flex-col"
-         style="background: radial-gradient(circle at 85% 15%, rgba(160,215,205,0.7) 0%, transparent 50%), linear-gradient(135deg, #a9dcb0 0%, #88cebb 50%, #3fa896 100%);">
+    <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
+        style="background-image: url('/images/background.png');">
+        <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
-        <div class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
+        <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
             <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px]"
-                  x-data="{
+                x-data="{
                       cabutOpen: false,
                       cabutId: '',
                       cabutNama: '',
@@ -85,8 +97,8 @@ $perangkat = static function (?string $ua): string {
                   }">
                 <?php if (null !== $flash && '' !== $flash) { ?>
                     <div x-data="{ show: true }" x-init="setTimeout(() => show = false, 4000)" x-show="show" x-transition.opacity
-                         class="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-teal-700 px-6 py-3 font-sans text-white shadow-lg"
-                         role="status">
+                        class="fixed left-1/2 top-6 z-50 flex -translate-x-1/2 items-center gap-3 rounded-full bg-teal-700 px-6 py-3 font-sans text-white shadow-lg"
+                        role="status">
                         <i class="ph ph-check text-[24px]"></i>
                         <div class="leading-tight">
                             <p class="text-sm font-semibold"><?php echo e($flash); ?></p>
@@ -144,7 +156,9 @@ $perangkat = static function (?string $ua): string {
                                     </tr>
                                 <?php } ?>
                                 <?php if ([] === $sessions) { ?>
-                                    <tr><td colspan="5" class="px-3 py-6 text-center text-slate-500">Tidak ada sesi aktif.</td></tr>
+                                    <tr>
+                                        <td colspan="5" class="px-3 py-6 text-center text-slate-500">Tidak ada sesi aktif.</td>
+                                    </tr>
                                 <?php } ?>
                             </tbody>
                         </table>
@@ -154,9 +168,9 @@ $perangkat = static function (?string $ua): string {
 
                 <!-- Dialog konfirmasi cabut sesi -->
                 <div x-show="cabutOpen" x-transition.opacity style="display: none;"
-                     @click.self="cabutOpen = false" @keydown.escape.window="cabutOpen = false"
-                     class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
-                     role="dialog" aria-modal="true" aria-labelledby="judul-cabut-sesi">
+                    @click.self="cabutOpen = false" @keydown.escape.window="cabutOpen = false"
+                    class="fixed inset-0 z-50 flex items-center justify-center bg-black/30 p-4"
+                    role="dialog" aria-modal="true" aria-labelledby="judul-cabut-sesi">
                     <div class="w-full max-w-[440px] rounded-[20px] bg-white p-6 font-sans shadow-xl">
                         <h2 id="judul-cabut-sesi" class="text-2xl font-bold text-teal-700">Cabut sesi?</h2>
                         <p class="mt-2 text-sm text-slate-600">
@@ -185,4 +199,5 @@ $perangkat = static function (?string $ua): string {
 
         <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
+</div>
 </div>

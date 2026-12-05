@@ -1,7 +1,7 @@
 <?php
 /** @var list<array<string, mixed>> $boards */
 ?>
-<div class="flex justify-start items-end self-grow-0 self-stretch flex-grow-0 flex-shrink-0 relative gap-10">
+<div class="flex justify-start items-end self-grow-0 self-stretch flex-grow-0 flex-shrink-0 relative gap-10 max-lg:flex-col">
     <div id="papan-featured">
         <?php include __DIR__.'/../views/partials/papan-antrean.php'; ?>
     </div>
