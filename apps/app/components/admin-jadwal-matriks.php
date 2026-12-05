@@ -15,7 +15,7 @@ $totalSlots = array_sum(array_map(
     $doctors,
 ));
 ?>
-<section class="rounded-[40px] border-2 border-white/60 bg-white p-6 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)]">
+<section class="rounded-[40px] border-2 border-white/60 bg-white p-4 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)] xl:p-6">
     <div class="mb-5 flex flex-wrap items-end justify-between gap-3">
         <div>
             <h2 class="font-display text-[28px] font-semibold leading-[34px] text-[#379a89]">Jadwal Mingguan</h2>
@@ -34,17 +34,17 @@ $totalSlots = array_sum(array_map(
     </div>
 
     <div class="overflow-x-auto">
-        <table class="w-full min-w-[900px] table-fixed border-collapse text-left text-xs text-slate-800">
+        <table class="w-full min-w-[900px] lg:min-w-0 xl:min-w-[900px] table-fixed border-collapse text-left text-xs text-slate-800">
             <caption class="sr-only">Jadwal praktik mingguan per tenaga medis</caption>
             <colgroup>
-                <col class="w-[200px]">
+                <col class="w-[130px] xl:w-[200px]">
                 <?php foreach (array_keys($days) as $ignored) { ?>
                     <col>
                 <?php } ?>
             </colgroup>
             <thead>
                 <tr class="border-b border-teal-900/15">
-                    <th scope="col" class="sticky left-0 z-10 whitespace-nowrap border-b border-r border-teal-900/15 bg-white px-3 pt-4 pb-3 text-xs font-semibold uppercase tracking-[0.06em] text-slate-600 shadow-[6px_0_10px_-8px_rgba(40,120,105,0.45)]">Tenaga Medis</th>
+                    <th scope="col" class="sticky left-0 z-10 whitespace-nowrap border-b border-r border-teal-900/15 bg-white px-2 xl:px-3 pt-4 pb-3 text-xs font-semibold uppercase tracking-[0.06em] text-slate-600 shadow-[6px_0_10px_-8px_rgba(40,120,105,0.45)]">Tenaga Medis</th>
                     <?php foreach ($days as $dayNumber => $dayLabel) { ?>
                         <?php
                         $isToday = $dayNumber === $todayDow;
@@ -53,8 +53,8 @@ $totalSlots = array_sum(array_map(
                             $dayLabelClass = 'bg-teal-700 text-white';
                         }
                         ?>
-                        <th scope="col" class="border-l border-teal-900/10 px-1 py-2 text-center">
-                            <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold uppercase tracking-[0.06em] <?php echo $dayLabelClass; ?>"
+                        <th scope="col" class="border-l border-teal-900/10 px-0.5 xl:px-1 py-2 text-center">
+                            <span class="inline-flex items-center rounded-full px-1.5 xl:px-2.5 py-1 text-[11px] xl:text-xs font-semibold uppercase tracking-[0.06em] <?php echo $dayLabelClass; ?>"
                                 <?php echo $isToday ? 'aria-current="date"' : ''; ?>><?php echo e($dayLabel); ?></span>
                         </th>
                     <?php } ?>
@@ -72,9 +72,9 @@ $totalSlots = array_sum(array_map(
 
                 <?php foreach ($doctors as $doctor) { ?>
                     <tr class="group border-t border-teal-900/10 transition-colors hover:bg-teal-50/40">
-                        <th scope="row" class="sticky left-0 z-10 border-r border-teal-900/10 bg-white px-3 py-2 text-left align-top shadow-[6px_0_10px_-8px_rgba(40,120,105,0.45)]">
-                            <span class="block whitespace-nowrap text-[13px] font-semibold leading-snug text-slate-900"><?php echo e($doctor['full_name']); ?></span>
-                            <span class="mt-0.5 block whitespace-nowrap text-xs font-normal leading-snug text-slate-600"><?php echo e($doctor['service_name']); ?></span>
+                        <th scope="row" class="sticky left-0 z-10 border-r border-teal-900/10 bg-white px-2 xl:px-3 py-2 text-left align-top shadow-[6px_0_10px_-8px_rgba(40,120,105,0.45)]">
+                            <span class="block break-words text-[13px] font-semibold leading-snug text-slate-900 xl:whitespace-nowrap"><?php echo e($doctor['full_name']); ?></span>
+                            <span class="mt-0.5 block break-words text-xs font-normal leading-snug text-slate-600 xl:whitespace-nowrap"><?php echo e($doctor['service_name']); ?></span>
                         </th>
 
                         <?php foreach (array_keys($days) as $dayNumber) { ?>
@@ -82,7 +82,7 @@ $totalSlots = array_sum(array_map(
                             $slots = $doctor['slots'][$dayNumber] ?? [];
                             $isToday = $dayNumber === $todayDow;
                             ?>
-                            <td class="border-l border-teal-900/10 px-1 py-2 align-top <?php echo $isToday ? 'bg-teal-600/[0.06]' : ''; ?>">
+                            <td class="border-l border-teal-900/10 px-0.5 xl:px-1 py-2 align-top <?php echo $isToday ? 'bg-teal-600/[0.06]' : ''; ?>">
                                 <div class="flex flex-col gap-1">
                                     <?php foreach ($slots as $slot) { ?>
                                         <button type="button"
@@ -92,7 +92,7 @@ $totalSlots = array_sum(array_map(
                                                     'hari' => $days[$dayNumber],
                                                     'jam' => $slot['start_time'].'-'.$slot['end_time'],
                                                 ])); ?>"
-                                                class="w-full whitespace-nowrap rounded-full bg-teal-100 px-2 py-1 text-center text-[11px] font-semibold tabular-nums text-teal-900 transition-colors hover:bg-rose-100 hover:text-rose-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
+                                                class="w-full whitespace-nowrap rounded-full bg-teal-100 px-1 xl:px-2 py-1 text-center text-[10px] xl:text-[11px] font-semibold tabular-nums text-teal-900 transition-colors hover:bg-rose-100 hover:text-rose-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-rose-600"
                                                 title="Hapus jadwal"
                                                 aria-label="Hapus jadwal <?php echo e($doctor['full_name']); ?> hari <?php echo e($days[$dayNumber]); ?> pukul <?php echo e($slot['start_time']); ?> sampai <?php echo e($slot['end_time']); ?>">
                                             <?php echo e($slot['start_time'].'-'.$slot['end_time']); ?>
