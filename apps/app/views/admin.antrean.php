@@ -41,7 +41,7 @@ $statusLabel = [
                 <?php } ?>
 
 
-                <div class="flex flex-row items-center justify-between">
+                <div class="flex flex-row items-center justify-between gap-4">
                     <p class="text-sm text-white/80">
                         Tekan "Panggil berikutnya" untuk memulai layanan. Papan diperbarui otomatis setiap 5 detik.
                     </p>
@@ -50,7 +50,7 @@ $statusLabel = [
                     <section x-data="{ isOpen: false }">
 
                         <button type="button" @click="isOpen = true"
-                            class="w-50 h-10 smooth-corners-md rounded-2xl bg-teal-500 text-white font-light hover:bg-teal-700">
+                            class="h-10 w-50 shrink-0 whitespace-nowrap smooth-corners-md rounded-2xl bg-teal-500 text-white font-light hover:bg-teal-700">
                             + tambah antrian manual
                         </button>
 
@@ -180,10 +180,9 @@ $statusLabel = [
 
                     <div class="smooth-corners-sm w-full overflow-x-auto bg-[#f0fffb] pb-[7px] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
                         style="border-radius: 24px;">
-                        <table class="ml-[27px] w-[calc(100%-27px)] min-w-[820px] table-fixed border-collapse text-left text-[13px] text-black">
+                        <table class="ml-[27px] w-[calc(100%-27px)] table-fixed border-collapse text-left text-[13px] text-black">
                             <colgroup>
-                                <col style="width:122px"><col style="width:150px"><col style="width:170px">
-                                <col style="width:100px"><col style="width:120px"><col style="width:180px">
+                                <col class="w-[11%]"><col class="w-[19%]"><col class="w-[15%]"><col class="w-[15%]"><col class="w-[14%]"><col class="w-[26%]">
                             </colgroup>
                             <thead>
                                 <tr class="h-[45px] border-b border-slate-800 align-top text-[19px] font-light leading-[26px] text-[#555]">
@@ -220,7 +219,7 @@ $statusLabel = [
                                         <td class="truncate pr-2">
                                             <a href="<?php echo e($detailUrl); ?>"><?php echo e((string) $row['full_name']); ?></a>
                                         </td>
-                                        <td><?php echo e((string) $row['identity_number']); ?></td>
+                                        <td class="truncate pr-2"><?php echo e((string) $row['identity_number']); ?></td>
                                         <td class="truncate pr-2"><?php echo e((string) $row['service_name']); ?></td>
                                         <td class="text-center">
                                             <span class="inline-flex h-[22px] w-[90px] items-center justify-center rounded-full text-[10px] font-semibold shadow-[0_1px_2px_rgba(0,0,0,0.25)] <?php echo $pillClass; ?>">
@@ -228,7 +227,7 @@ $statusLabel = [
                                             </span>
                                         </td>
                                         <td>
-                                            <div class="flex flex-row justify-center gap-2">
+                                            <div class="flex flex-row justify-center gap-1.5">
                                                 <?php if ('menunggu' === $status) { ?>
                                                     <form method="POST" action="/admin/antrean" id="<?php echo e($formId); ?>" class="hidden">
                                                         <?php echo csrf_field(); ?>
@@ -237,11 +236,11 @@ $statusLabel = [
                                                     </form>
                                                     <button type="button"
                                                         @click="confirmForm = '<?php echo e($formId); ?>'; confirmCode = '<?php echo e((string) $row['queue_code']); ?>'"
-                                                        class="inline-flex h-7 w-20 items-center justify-center rounded-2xl bg-teal-500 px-3 text-[11px] font-medium text-white transition-colors hover:bg-teal-700">
+                                                        class="inline-flex h-7 w-[72px] items-center justify-center rounded-2xl bg-teal-500 px-3 text-[11px] font-medium text-white transition-colors hover:bg-teal-700">
                                                         Panggil
                                                     </button>
                                                 <?php } else { ?>
-                                                    <span class="inline-flex h-7 w-20 items-center justify-center rounded-2xl bg-gray-200 px-3 text-[11px] font-medium text-gray-400">Panggil</span>
+                                                    <span class="inline-flex h-7 w-[72px] items-center justify-center rounded-2xl bg-gray-200 px-3 text-[11px] font-medium text-gray-400">Panggil</span>
                                                 <?php } ?>
 
                                                 <?php if ('menunggu' === $status || 'dilayani' === $status) { ?>
@@ -252,11 +251,11 @@ $statusLabel = [
                                                     </form>
                                                     <button type="button"
                                                         @click="cancelForm = '<?php echo e($cancelId); ?>'; cancelCode = '<?php echo e((string) $row['queue_code']); ?>'"
-                                                        class="inline-flex h-7 w-20 items-center justify-center rounded-2xl border border-red-500 px-3 text-[11px] font-medium text-red-500 transition-colors hover:bg-red-500 hover:text-white">
+                                                        class="inline-flex h-7 w-[72px] items-center justify-center rounded-2xl border border-red-500 px-3 text-[11px] font-medium text-red-500 transition-colors hover:bg-red-500 hover:text-white">
                                                         Batalkan
                                                     </button>
                                                 <?php } else { ?>
-                                                    <span class="inline-flex h-7 w-20 items-center justify-center rounded-2xl bg-gray-200 px-3 text-[11px] font-medium text-gray-400">Batalkan</span>
+                                                    <span class="inline-flex h-7 w-[72px] items-center justify-center rounded-2xl bg-gray-200 px-3 text-[11px] font-medium text-gray-400">Batalkan</span>
                                                 <?php } ?>
                                             </div>
                                         </td>
