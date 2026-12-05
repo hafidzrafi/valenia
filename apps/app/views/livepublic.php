@@ -59,17 +59,20 @@ saving this code for now
                     hx-trigger="every 10s"
                     hx-swap="innerHTML"
                     class="mt-10">
-                    <?php include __DIR__.'/partials/served-boards.php'; ?>
+                    <?php include __DIR__ . '/partials/served-boards.php'; ?>
                 </div>
             </section>
             <h1 class=" text-3xl left-0 text-teal-700 font-bold w-full max-w-5xl mx-auto mt-4">Nomor antrean yang akan dilayani</h1>
-            <?php if ([] === $visits) { ?>
+            <?php
+            $activeVisits = array_filter($visits, fn($row) => ('selesai' !== (string)($row['status'] ?? '')));
+            ?>
+            <?php if ([] === $activeVisits) { ?>
                 <span class="text-xl text-center text-slate-600 w-full mt-4">Belum ada antrean hari ini.</span>
             <?php } else { ?>
 
                 <div class="relative z-10 flex items-center justify-center m-4 overflow-y-auto [scrollbar-color:var(--color-teal-500)_transparent]">
                     <div class="grid grid-cols-6 my-auto m-6 max-lg:grid-cols-4 gap-4 w-full max-w-285">
-                        <?php foreach ($visits as $row) { ?>
+                        <?php foreach ($activeVisits as $row) { ?>
                             <?php
                             $status = (string) $row['status'];
                             ?>
@@ -81,16 +84,16 @@ saving this code for now
                             <?php } ?>
 
                         <?php } ?>
-
+                       
                     </div>
                 </div>
             <?php } ?>
 
         </div>
 
-        <img src="/images/shade.webp" class="absolute  left-[70%] bottom-[2%] w-[35vw]" >
-         <img src="/images/landing-card-valenia.webp" class="absolute  right-[76%] bottom-[2%] w-[23vw]">
+        <img src="/images/shade.webp" class="absolute  left-[71%] bottom-[2%] w-[35vw]">
+        <img src="/images/landing-card-valenia.webp" class="absolute  right-[78%] bottom-[2%] w-[23vw]">
     </div>
 </div>
 
-<?php include __DIR__.'/../components/cursor.php'; ?>
+<?php include __DIR__ . '/../components/cursor.php'; ?>
