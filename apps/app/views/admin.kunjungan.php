@@ -13,10 +13,11 @@ $exam = $exam ?? [];
 <div class="flex min-h-screen flex-col lg:flex-row">
     <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
-    <div class="flex min-h-screen min-w-0 flex-1 flex-col"
-         style="background: radial-gradient(circle at 85% 15%, rgba(160,215,205,0.7) 0%, transparent 50%), linear-gradient(135deg, #a9dcb0 0%, #88cebb 50%, #3fa896 100%);">
+     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
+        style="background-image: url('/images/background.png');">
+        <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
-        <div class="mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
+        <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
             <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-8">
@@ -28,7 +29,7 @@ $exam = $exam ?? [];
 
                 <?php include __DIR__.'/partials/admin-data-pasien.php'; ?>
 
-                <section class="w-full max-w-[560px] rounded-[60px] border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
+                <section class="w-full max-w-[560px] rounded-4xl border-2 border-white/60 bg-white/80 px-8 py-7 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
                     <div class="mb-5">
                         <p class="text-[11px] text-slate-500">Diagnosis / hasil pemeriksaan</p>
                         <p class="mt-1 font-semibold text-slate-900">
@@ -64,5 +65,6 @@ $exam = $exam ?? [];
         </div>
 
         <?php include __DIR__.'/../components/admin-footer.php'; ?>
+        </div>
     </div>
 </div>

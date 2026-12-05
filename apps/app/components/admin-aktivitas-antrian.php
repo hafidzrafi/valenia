@@ -10,7 +10,7 @@ $eventClass = [
 ];
 ?>
 <section class="mt-8 font-sans">
-    <h2 class="mb-[14px] ml-3 font-display text-[22px] font-semibold leading-[30px] text-white">Aktivitas Antrian Hari Ini</h2>
+    <h2 class="mb-[14px] ml-3 font-display text-[22px] font-semibold leading-[30px] text-teal-700">Aktivitas Antrian Hari Ini</h2>
 
     <div class="smooth-corners-sm w-full overflow-hidden bg-[#f0fffb] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
         style="border-radius: 24px;">

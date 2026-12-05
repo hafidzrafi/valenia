@@ -15,7 +15,7 @@ $statusLabel = [
 ];
 ?>
 <section class="font-sans">
-    <h2 class="mb-[22px] ml-3 font-display text-[22px] font-semibold leading-[30px] text-white">Daftar Antrian Aktif</h2>
+    <h2 class="mb-[22px] ml-3 font-display text-[22px] font-semibold leading-[30px] text-teal-700">Daftar Antrian Aktif</h2>
 
     <div class="smooth-corners-sm w-full overflow-x-auto bg-[#f0fffb] pb-[7px] shadow-[0_4px_14px_rgba(30,110,95,0.18)]"
         style="border-radius: 24px;">
