@@ -59,13 +59,13 @@ saving this code for now
                     hx-trigger="every 10s"
                     hx-swap="innerHTML"
                     class="mt-10">
-                    <?php include __DIR__ . '/partials/served-boards.php'; ?>
+                    <?php include __DIR__.'/partials/served-boards.php'; ?>
                 </div>
             </section>
             <h1 class=" text-3xl left-0 text-teal-700 font-bold w-full max-w-5xl mx-auto mt-4">Nomor antrean yang akan dilayani</h1>
             <?php
-            $activeVisits = array_filter($visits, fn($row) => ('selesai' !== (string)($row['status'] ?? '')));
-            ?>
+            $activeVisits = array_filter($visits, fn ($row) => ('selesai' !== (string) ($row['status'] ?? '')));
+?>
             <?php if ([] === $activeVisits) { ?>
                 <span class="text-xl text-center text-slate-600 w-full mt-4">Belum ada antrean hari ini.</span>
             <?php } else { ?>
@@ -74,7 +74,7 @@ saving this code for now
                     <div class="grid grid-cols-6 my-auto m-6 max-lg:grid-cols-4 gap-4 w-full max-w-285">
                         <?php foreach ($activeVisits as $row) { ?>
                             <?php
-                            $status = (string) $row['status'];
+                $status = (string) $row['status'];
                             ?>
 
                             <?php if ('selesai' !== $status) { ?>
@@ -84,7 +84,6 @@ saving this code for now
                             <?php } ?>
 
                         <?php } ?>
-                       
                     </div>
                 </div>
             <?php } ?>
@@ -96,4 +95,4 @@ saving this code for now
     </div>
 </div>
 
-<?php include __DIR__ . '/../components/cursor.php'; ?>
+<?php include __DIR__.'/../components/cursor.php'; ?>

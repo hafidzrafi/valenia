@@ -9,9 +9,9 @@ $location = $location ?? ['embed_url' => ''];
 $call_centers = $call_centers ?? [];
 ?>
 
-<?php include __DIR__ . '/../components/header.php'; ?>
-<?php include __DIR__ . '/../components/cursor.php'; ?>
-<?php include __DIR__ . '/../components/big-hero-card-landing.php'; ?>
+<?php include __DIR__.'/../components/header.php'; ?>
+<?php include __DIR__.'/../components/cursor.php'; ?>
+<?php include __DIR__.'/../components/big-hero-card-landing.php'; ?>
 
 
 <div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
@@ -52,4 +52,4 @@ $call_centers = $call_centers ?? [];
 
 
 
-<?php include __DIR__ . '/../components/footer.php'; ?>
+<?php include __DIR__.'/../components/footer.php'; ?>

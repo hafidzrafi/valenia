@@ -12,14 +12,14 @@ $tabs = ['poli' => 'Daftar Poli', 'tenaga-medis' => 'Tenaga Medis'];
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row"
     x-data="{ editPoli: null, medic: null, confirm: null }">
-    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
         style="background-image: url('/images/background.png');">
         <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__ . '/../components/admin-header.php'; ?>
+            <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-6">
                 <?php if (!empty($flash)) { ?>
@@ -47,9 +47,9 @@ $tabs = ['poli' => 'Daftar Poli', 'tenaga-medis' => 'Tenaga Medis'];
                 </div>
 
                 <?php if ('tenaga-medis' === $tab) { ?>
-                    <?php include __DIR__ . '/../components/admin-master-tabel-medis.php'; ?>
+                    <?php include __DIR__.'/../components/admin-master-tabel-medis.php'; ?>
                 <?php } else { ?>
-                    <?php include __DIR__ . '/../components/admin-master-tabel-poli.php'; ?>
+                    <?php include __DIR__.'/../components/admin-master-tabel-poli.php'; ?>
                 <?php } ?>
 
                 <?php /* Modals sit outside the table cards: the cards use backdrop-blur, which makes them the containing block for position: fixed. */ ?>
@@ -165,7 +165,7 @@ $tabs = ['poli' => 'Daftar Poli', 'tenaga-medis' => 'Tenaga Medis'];
             </main>
         </div>
 
-        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
+        <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
 </div>
 </div>

@@ -10,7 +10,7 @@
 $active = 'riwayat';
 $role = $role ?? 'admin';
 $headerTitle = 'Riwayat Kunjungan';
-$adminNama = 'Petugas ' . ucfirst($role);
+$adminNama = 'Petugas '.ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 
 $statusClass = [
@@ -31,7 +31,7 @@ $statusLabel = [
 
 $filters = array_filter(
     ['q' => $search, 'poli' => $serviceId, 'status' => $status],
-    static fn(string $value): bool => '' !== $value,
+    static fn (string $value): bool => '' !== $value,
 );
 
 // Read by the detail modal, which only renders when $detail is set.
@@ -44,10 +44,10 @@ $detailDate = null !== $detail
 $linkTo = static function (array $override) use ($filters): string {
     $params = array_filter(
         array_merge($filters, $override),
-        static fn(string $value): bool => '' !== $value,
+        static fn (string $value): bool => '' !== $value,
     );
 
-    return '/admin/riwayat' . ([] === $params ? '' : '?' . http_build_query($params));
+    return '/admin/riwayat'.([] === $params ? '' : '?'.http_build_query($params));
 };
 
 $fieldClass = 'h-11 rounded-full border border-white/70 bg-white/80 px-4 text-[13px] text-slate-800 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
@@ -65,14 +65,14 @@ $windowStart = max(1, $page - 2);
 $windowEnd = min($pages, $page + 2);
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row">
-    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
         style="background-image: url('/images/background.png');">
         <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__ . '/../components/admin-header.php'; ?>
+            <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-6">
                 <?php if (null !== ($flash ?? null) && '' !== $flash) { ?>
@@ -326,7 +326,7 @@ $windowEnd = min($pages, $page + 2);
             </main>
         </div>
 
-        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
+        <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
 </div>
 </div>

@@ -52,10 +52,10 @@ $page = $page ?? '';
 
 <?php } else { ?>
 
-    <section class="relative min-h-screen lg:h-screen w-full flex items-end max-lg:items-center p-6 sm:p-10 lg:p-20 lg:pb-30 max-lg:justify-center">
+    <section class="relative min-h-screen lg:h-screen w-full flex  items-end max-lg:items-center p-6 sm:p-10 lg:p-20 lg:pb-30 max-lg:justify-center">
         <!-- Background Image -->
         <img src="<?php echo $heroImage; ?>" alt="Hero Image" class="absolute inset-0 w-full h-full object-cover">
-        <img src="/images/landing-card-valenia.webp" class="absolute w-full max-lg:scale-80 max-lg:top-0 max-lg:left-0 lg:max-w-80 xl:max-w-110 lg:translate-x-100 xl:translate-x-160 bottom-12 z-10 right-1/2">
+        <img src="/images/landing-card-valenia.webp" class="absolute max-w-110   translate-x-160 bottom-12 z-10 right-1/2 max-lg:-translate-x-1/2 max-lg:left-1/2 max-lg:-top-4 max-lg:scale-75 max-lg:bottom-0">
 
         <!-- Overlay Gelap  -->
         <div class="absolute inset-0 bg-black/50"></div>

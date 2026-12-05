@@ -5,8 +5,8 @@
 $role = $role ?? 'admin';
 $active = 'input-hasil';
 $headerTitle = 'Input Hasil Penanganan';
-$headerSubtitle = 'Daftar antrian ' . e((string) $visit['service_name']) . ' hari ini';
-$adminNama = 'Petugas ' . ucfirst($role);
+$headerSubtitle = 'Daftar antrian '.e((string) $visit['service_name']).' hari ini';
+$adminNama = 'Petugas '.ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 
 $doctor = $visit['doctor_on_duty'] ?? null;
@@ -21,18 +21,18 @@ $statusLabel = [
 ][(string) $visit['status']] ?? (string) $visit['status'];
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row" x-data="{ confirmOpen: false, confirmed: false }">
-    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
         style="background-image: url('/images/background.png');">
         <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__ . '/../components/admin-header.php'; ?>
+            <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-8 lg:flex-row lg:items-start">
-                <?php include __DIR__ . '/partials/admin-data-pasien.php'; ?>
-                <?php include __DIR__ . '/partials/admin-pemeriksaan-form.php'; ?>
+                <?php include __DIR__.'/partials/admin-data-pasien.php'; ?>
+                <?php include __DIR__.'/partials/admin-pemeriksaan-form.php'; ?>
             </main>
 
             <p class="mt-6 text-sm text-teal-700">
@@ -63,7 +63,7 @@ $statusLabel = [
             </div>
         </div>
 
-        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
+        <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
 </div>
 </div>

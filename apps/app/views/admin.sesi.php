@@ -9,7 +9,7 @@ $active = 'sesi';
 $role = $role ?? 'admin';
 $headerTitle = 'Kelola Sesi';
 $headerSubtitle = 'Pantau dan cabut sesi login yang sedang aktif.';
-$adminNama = 'Petugas ' . ucfirst($role);
+$adminNama = 'Petugas '.ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 $current = $current ?? null;
 $flash = $flash ?? null;
@@ -38,7 +38,7 @@ $waktuTampil = static function (string $nilai) use ($bulan): string {
         return $nilai;
     }
 
-    return $waktu->format('j') . ' ' . $bulan[(int) $waktu->format('n')] . ' ' . $waktu->format('Y, H.i');
+    return $waktu->format('j').' '.$bulan[(int) $waktu->format('n')].' '.$waktu->format('Y, H.i');
 };
 
 // Menyederhanakan user agent menjadi "Browser, Sistem", contoh: "Chrome, Windows".
@@ -67,18 +67,18 @@ $perangkat = static function (?string $ua): string {
         default => 'OS lain',
     };
 
-    return $browser . ', ' . $sistem;
+    return $browser.', '.$sistem;
 };
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row">
-    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
         style="background-image: url('/images/background.png');">
         <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__ . '/../components/admin-header.php'; ?>
+            <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px]"
                 x-data="{
@@ -197,7 +197,7 @@ $perangkat = static function (?string $ua): string {
             </main>
         </div>
 
-        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
+        <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
 </div>
 </div>

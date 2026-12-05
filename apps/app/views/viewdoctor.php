@@ -20,12 +20,12 @@ $hari = [
 <div class="relative bg-cover bg-center bg-no-repeat max-lg:overflow-hidden" style="background-image: url('/images/background.png');">
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
-    <?php include __DIR__ . '/../components/header.php'; ?>
-    <?php include __DIR__ . '/../components/cursor.php'; ?>
-    <?php include __DIR__ . '/../components/big-hero-card-landing.php'; ?>
+    <?php include __DIR__.'/../components/header.php'; ?>
+    <?php include __DIR__.'/../components/cursor.php'; ?>
+    <?php include __DIR__.'/../components/big-hero-card-landing.php'; ?>
 
     <div id="papan-featured" class="flex justify-center scale-90 -mt-15 max-md:scale-60 max-md:mt-0">
-        <?php include __DIR__ . '/../views/partials/papan-antrean.php'; ?>
+        <?php include __DIR__.'/../views/partials/papan-antrean.php'; ?>
     </div>
 
     <div class="flex justify-center w-full mt-6 max-md:mt-0">
@@ -79,7 +79,7 @@ $hari = [
                 <?php
                 $start = null !== ($medis['start_time'] ?? null) ? substr((string) $medis['start_time'], 0, 5) : '';
                 $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
-                $hours = ('' !== $start && '' !== $end) ? $start . ' - ' . $end : '-';
+                $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
                 $serviceName = (string) $medis['service_name'];
                 $serviceicon = [
                     'Poli Umum' => 'ph ph-stethoscope text-[48px]',
@@ -132,7 +132,7 @@ $hari = [
                     $present = (bool) $medis['is_present'];
                     $start = null !== ($medis['start_time'] ?? null) ? substr((string) $medis['start_time'], 0, 5) : '';
                     $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
-                    $hours = ('' !== $start && '' !== $end) ? $start . ' - ' . $end : '-';
+                    $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
                     ?>
                     <div class="flex flex-col items-center overflow-hidden  gap-4 max-lg:w-80 max-lg:max-w-full rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105  hover:border-teal-500">
 
@@ -144,9 +144,9 @@ $hari = [
                             'Poli Gigi' => 'bg-green-100 text-green-800 border-gray-300',
                             'Konseling/Psikologi' => 'bg-purple-100 text-purple-800 border-gray-300',
                         ];
-                        $serviceName = (string) $medis['service_name'];
-                        $serviceClass = $serviceColors[$serviceName] ?? 'bg-gray-100 text-gray-800 border-gray-300';
-                        ?>
+                    $serviceName = (string) $medis['service_name'];
+                    $serviceClass = $serviceColors[$serviceName] ?? 'bg-gray-100 text-gray-800 border-gray-300';
+                    ?>
 
                         <span class="w-40 h-8 truncate text-sm flex justify-center items-center font-semibold rounded-full border transition-colors <?php echo e($serviceClass); ?>">
                             <?php echo e($serviceName); ?>
@@ -182,4 +182,4 @@ $hari = [
 
 </div>
 
-<?php include __DIR__ . '/../components/footer.php'; ?>
+<?php include __DIR__.'/../components/footer.php'; ?>

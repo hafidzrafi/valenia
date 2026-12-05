@@ -20,7 +20,7 @@
 $active = 'akun';
 $headerTitle = 'Kelola Akun';
 $headerSubtitle = 'Layanan Poliklinik Politeknik Negeri Malang';
-$adminNama = 'Petugas ' . ucfirst($role);
+$adminNama = 'Petugas '.ucfirst($role);
 $adminUnit = 'Poliklinik Polinema';
 
 $labelPeran = ['admin' => 'Admin', 'perawat' => 'Perawat'];
@@ -76,7 +76,7 @@ $tautanHalaman = static function (int $nomor) use ($q, $peran): string {
         $params['peran'] = $peran;
     }
 
-    return '/admin/pengguna?' . http_build_query($params);
+    return '/admin/pengguna?'.http_build_query($params);
 };
 
 $inputKelas = 'h-10 rounded-full border border-slate-500 px-4 text-[12px] font-normal text-slate-800 transition-colors hover:border-teal-600 focus:border-teal-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600';
@@ -92,15 +92,15 @@ $formUbah = 'ubah' === ($form['aksi'] ?? '') ? $form : null;
 $konteks = '';
 
 if ('' !== $q) {
-    $konteks .= '<input type="hidden" name="q" value="' . e($q) . '">';
+    $konteks .= '<input type="hidden" name="q" value="'.e($q).'">';
 }
 
 if ('semua' !== $peran) {
-    $konteks .= '<input type="hidden" name="peran" value="' . e($peran) . '">';
+    $konteks .= '<input type="hidden" name="peran" value="'.e($peran).'">';
 }
 
 if ($halaman > 1) {
-    $konteks .= '<input type="hidden" name="halaman" value="' . (int) $halaman . '">';
+    $konteks .= '<input type="hidden" name="halaman" value="'.(int) $halaman.'">';
 }
 ?>
 <div class="flex min-h-screen flex-col lg:flex-row"
@@ -112,14 +112,14 @@ if ($halaman > 1) {
          tersalin: false,
          temp: <?php echo null === $tempPassword ? 'null' : e(json_encode($tempPassword)); ?>
      }">
-    <?php include __DIR__ . '/../components/admin-sidebar.php'; ?>
+    <?php include __DIR__.'/../components/admin-sidebar.php'; ?>
 
     <div class="flex min-h-screen min-w-0 flex-1 flex-col bg-cover bg-center bg-no-repeat relative"
         style="background-image: url('/images/background.png');">
         <div class="absolute inset-0 bg-teal-100/40" aria-hidden="true"></div>
 
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
-            <?php include __DIR__ . '/../components/admin-header.php'; ?>
+            <?php include __DIR__.'/../components/admin-header.php'; ?>
 
             <main class="mt-[21px] flex flex-col gap-5">
                 <?php if (!empty($flash)) { ?>
@@ -143,7 +143,7 @@ if ($halaman > 1) {
                         ['label' => 'Aktif', 'nilai' => $aktif],
                         ['label' => 'Nonaktif', 'nilai' => $nonaktif],
                     ];
-                    ?>
+?>
                     <?php foreach ($ringkasan as $kartu) { ?>
                         <div class="rounded-[28px] border-2 border-white/60 bg-white/60 px-6 py-4 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md">
                             <p class="text-[11px] font-semibold uppercase tracking-wide text-teal-800"><?php echo e($kartu['label']); ?></p>
@@ -211,7 +211,7 @@ if ($halaman > 1) {
                                 <tbody>
                                     <?php foreach ($baris as $row) { ?>
                                         <?php
-                                        $peranBaris = (string) $row['peran'];
+                    $peranBaris = (string) $row['peran'];
                                         $dataBaris = e(json_encode([
                                             'id' => $row['id'],
                                             'nama' => $row['nama'],
@@ -541,7 +541,7 @@ if ($halaman > 1) {
             </main>
         </div>
 
-        <?php include __DIR__ . '/../components/admin-footer.php'; ?>
+        <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
 </div>
 </div>
