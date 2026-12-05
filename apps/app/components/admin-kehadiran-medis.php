@@ -2,7 +2,7 @@
 /** @var list<array<string, mixed>> $attendance */
 $attendance = $attendance ?? [];
 ?>
-<section class="relative rounded-4xl h-auto w-[631px] max-w-full py-5 sm:h-[298px] sm:py-0 border-2 border-white/60 bg-white/40 px-6 pt-5 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
+<section class="relative h-auto w-full rounded-4xl border-2 border-white/60 bg-white/40 px-6 py-5 shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md font-sans">
     <h2 class="mb-[16px] text-center font-display text-[28px] font-semibold leading-[34px] py-4 text-[#379a89]">Kehadiran Tenaga Medis</h2>
 
     <div class="flex flex-col gap-[18px]">
@@ -17,11 +17,11 @@ $attendance = $attendance ?? [];
             $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
             $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
             ?>
-            <div class="flex flex-col gap-2 rounded-2xl bg-white p-3 shadow-[0_3px_5px_rgba(0,0,0,0.3)] sm:grid sm:h-[49px] sm:grid-cols-[204px_1fr_auto] sm:items-center sm:gap-0 sm:rounded-full sm:pl-[15px] sm:pr-[18px]">
+            <div class="flex flex-col gap-2 rounded-2xl bg-white p-3 shadow-[0_3px_5px_rgba(0,0,0,0.3)] sm:grid sm:h-[49px] sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:gap-0 sm:rounded-full sm:pl-[15px] sm:pr-[18px]">
                 <span class="min-w-0 truncate pr-2 text-[11px] font-semibold text-black">
                     <?php echo e((string) $medis['full_name']); ?>
                 </span>
-                <span class="min-w-0 truncate text-[11px] text-black">
+                <span class="min-w-0 truncate text-[11px] text-black sm:text-center">
                     <?php echo e((string) $medis['service_name']); ?> &middot; <?php echo e($hours); ?>
                 </span>
 
