@@ -30,9 +30,13 @@ $statusLabel = [
         <div class="relative mx-auto flex w-full max-w-[1080px] flex-1 flex-col px-8 pb-10">
             <?php include __DIR__.'/../components/admin-header.php'; ?>
 
-            <main class="mt-[21px] flex flex-col gap-8 lg:flex-row lg:items-start">
-                <?php include __DIR__.'/partials/admin-data-pasien.php'; ?>
-                <?php include __DIR__.'/partials/admin-pemeriksaan-form.php'; ?>
+            <main class="mt-[21px] flex flex-col gap-8 lg:flex-row lg:items-start lg:gap-6 xl:gap-8">
+                <div class="w-full min-w-0 lg:flex-1 [&>section]:px-6 xl:[&>section]:px-8 [&_dd]:break-words">
+                    <?php include __DIR__.'/partials/admin-data-pasien.php'; ?>
+                </div>
+                <div class="w-full min-w-0 lg:flex-1 [&>section]:px-6 xl:[&>section]:px-8">
+                    <?php include __DIR__.'/partials/admin-pemeriksaan-form.php'; ?>
+                </div>
             </main>
 
             <p class="mt-6 text-sm text-teal-700">
@@ -65,5 +69,4 @@ $statusLabel = [
 
         <?php include __DIR__.'/../components/admin-footer.php'; ?>
     </div>
-</div>
 </div>
