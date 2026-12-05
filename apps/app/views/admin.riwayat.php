@@ -227,7 +227,17 @@ $windowEnd = min($pages, $page + 2);
                             <p class="py-8 text-center text-[13px] text-slate-600">Tidak ada kunjungan yang cocok dengan pencarian.</p>
                         <?php } else { ?>
                             <div class="overflow-x-auto">
-                                <table class="w-full min-w-[880px] text-left text-[12px]">
+                                <table class="w-full table-fixed text-left text-[12px]">
+                                    <colgroup>
+                                        <col class="w-[11%]">
+                                        <col class="w-[7%]">
+                                        <col class="w-[16%]">
+                                        <col class="w-[15%]">
+                                        <col class="w-[11%]">
+                                        <col class="w-[13%]">
+                                        <col class="w-[15%]">
+                                        <col class="w-[12%]">
+                                    </colgroup>
                                     <thead>
                                         <tr class="border-b border-teal-900/15 text-[11px] uppercase tracking-[0.06em] text-slate-600">
                                             <th class="pb-3 font-semibold">Tanggal</th>
@@ -249,9 +259,9 @@ $windowEnd = min($pages, $page + 2);
                                             <tr class="border-t border-white/70 transition-colors hover:bg-teal-50/40">
                                                 <td class="py-3 whitespace-nowrap tabular-nums text-slate-700"><?php echo e($rowDate->format('d/m/Y')); ?></td>
                                                 <td class="py-3 font-semibold whitespace-nowrap tabular-nums text-slate-700"><?php echo e((string) ($row['queue_code'] ?? '')); ?></td>
-                                                <td class="py-3 pr-3 font-semibold text-slate-800"><?php echo e((string) $row['full_name']); ?></td>
-                                                <td class="py-3 whitespace-nowrap tabular-nums text-slate-700"><?php echo e((string) $row['identity_number']); ?></td>
-                                                <td class="py-3 pr-3 whitespace-nowrap text-slate-700"><?php echo e((string) $row['service_name']); ?></td>
+                                                <td class="truncate py-3 pr-2 font-semibold text-slate-800"><?php echo e((string) $row['full_name']); ?></td>
+                                                <td class="truncate py-3 pr-2 tabular-nums text-slate-700"><?php echo e((string) $row['identity_number']); ?></td>
+                                                <td class="truncate py-3 pr-2 text-slate-700"><?php echo e((string) $row['service_name']); ?></td>
                                                 <td class="py-3 pr-3 text-slate-700">
                                                     <span class="block max-w-[190px] truncate" title="<?php echo e((string) ($row['complaint'] ?? '')); ?>"><?php echo e((string) ($row['complaint'] ?? '-')); ?></span>
                                                 </td>
@@ -266,7 +276,7 @@ $windowEnd = min($pages, $page + 2);
                                                            hx-get="<?php echo e($linkTo(['detail' => (string) $row['id'], 'halaman' => (string) $page])); ?>"
                                                            hx-target="#riwayat-modal" hx-select="#riwayat-modal" hx-swap="outerHTML"
                                                            hx-push-url="true"
-                                                           class="rounded-full border border-teal-700 px-4 py-1 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
+                                                           class="rounded-full border border-teal-700 px-3 py-1 text-[11px] font-semibold text-teal-800 transition-colors hover:bg-teal-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-teal-600"
                                                            aria-label="Buka detail kunjungan <?php echo e((string) ($row['queue_code'] ?? '')); ?>">
                                                             Detail
                                                         </a>
