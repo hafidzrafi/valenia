@@ -193,12 +193,12 @@ if ($halaman > 1) {
                 </div>
 
                 <section id="daftar-akun"
-                    class="rounded-[40px] border-2 border-white/60 bg-white/60 p-6 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md transition-opacity [&.htmx-request]:opacity-60">
+                    class="rounded-[40px] border-2 border-white/60 bg-white/60 p-4 font-sans shadow-[0_5px_18px_rgba(40,120,105,0.18)] backdrop-blur-md transition-opacity xl:p-6 [&.htmx-request]:opacity-60">
                     <?php if ([] === $baris) { ?>
                         <p class="py-8 text-center text-[13px] text-slate-600">Tidak ada akun yang cocok dengan pencarian.</p>
                     <?php } else { ?>
                         <div class="overflow-x-auto">
-                            <table class="w-full min-w-[760px] text-left text-[12px]">
+                            <table class="w-full min-w-[760px] text-left text-[12px] lg:min-w-0 xl:min-w-[760px]">
                                 <thead>
                                     <tr class="text-teal-800">
                                         <th class="pb-3 font-semibold">Nama</th>
@@ -226,7 +226,7 @@ if ($halaman > 1) {
                                             <td class="py-3 pr-3">
                                                 <div class="flex items-center gap-3">
                                                     <span class="grid size-8 shrink-0 place-items-center rounded-full bg-teal-100 text-[11px] font-bold text-teal-700"><?php echo e($row['inisial']); ?></span>
-                                                    <div class="min-w-0">
+                                                    <div class="min-w-0 max-w-[180px] xl:max-w-none">
                                                         <p class="truncate text-[13px] font-semibold text-slate-800"><?php echo e($row['nama']); ?></p>
                                                         <p class="truncate text-[11px] text-slate-600"><?php echo e($row['keterangan']); ?></p>
                                                     </div>
