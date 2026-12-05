@@ -37,6 +37,7 @@ return [
             'pagination' => $pagination,
             'selectedVisitId' => is_string($visit) ? $visit : null,
             'boards' => queue_boards(),
+            'attendance' => staff_attendance_today(),
             'flash' => is_string($flash) ? $flash : null,
         ]);
     },

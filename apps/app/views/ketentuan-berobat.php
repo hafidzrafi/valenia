@@ -6,7 +6,7 @@ $heroDesc = 'persyaratan pelayanan kesehatan di Poliklinik VALENIA';
 $showCta = false;
 $page = 'nonlanding';
 ?>
-<div class="relative  min-h-screen bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
+<div class="relative  min-h-screen bg-cover bg-center bg-no-repeat max-lg:overflow-hidden" style="background-image: url('/images/background.png');">
 
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 

@@ -17,19 +17,19 @@ $hari = [
     7 => 'Minggu',
 ];
 ?>
-<div class="relative bg-cover bg-center bg-no-repeat" style="background-image: url('/images/background.png');">
+<div class="relative bg-cover bg-center bg-no-repeat max-lg:overflow-hidden" style="background-image: url('/images/background.png');">
     <div class="absolute inset-y-0 inset-x-0 bg-teal-100/60" aria-hidden="true"></div>
 
     <?php include __DIR__.'/../components/header.php'; ?>
     <?php include __DIR__.'/../components/cursor.php'; ?>
     <?php include __DIR__.'/../components/big-hero-card-landing.php'; ?>
 
-    <div id="papan-featured" class="flex justify-center scale-90 -mt-25">
+    <div id="papan-featured" class="flex justify-center scale-90 -mt-15 max-md:scale-60 max-md:mt-0">
         <?php include __DIR__.'/../views/partials/papan-antrean.php'; ?>
     </div>
 
-    <div class="flex justify-center w-full mt-6">
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-5xl">
+    <div class="flex justify-center w-full mt-6 max-md:mt-0">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 w-full max-w-5xl max-md:max-w-xs max-lg:max-w-2xl">
 
             <?php if ([] === $schedules) { ?>
                 <div class="flex items-center p-6 gap-6 rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105">
@@ -87,6 +87,13 @@ $hari = [
                     'Konseling/Psikologi' => 'ph ph-brain text-[48px]',
                 ];
                 $icons = $serviceicon[$serviceName];
+
+                $name = [
+                    'Poli Umum' => 'Poli Umum',
+                    'Poli Gigi' => 'Poli Gigi',
+                    'Konseling/Psikologi' => 'Konseling',
+                ];
+                $poliname = $name[$serviceName];
                 ?>
 
                 <div class="flex items-center p-6 gap-6 rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105">
@@ -94,7 +101,7 @@ $hari = [
                         <i class="<?php echo $icons; ?>"></i>
                     </div>
                     <div class="flex flex-col">
-                        <h3 class="text-2xl font-bold text-gray-700"><?php echo $serviceName; ?></h3>
+                        <h3 class="text-2xl font-bold text-gray-700"><?php echo $poliname; ?></h3>
                         <div class="mt-2">
                             <p class="text-sm font-semibold text-gray-500 uppercase">Jadwal Operasional</p>
                             <p class="text-lg font-medium ">Senin - Jum’at</p>
@@ -114,8 +121,8 @@ $hari = [
     </div>
 
     <div class="flex justify-center mt-8 pb-12">
-        <section class="smooth-corners-lg relative h-auto w-[901px] max-w-full py-5 sm:h-[298px] sm:py-0 font-sans mb-10">
-            <div class="flex flex-row gap-10">
+        <section class="smooth-corners-lg relative h-auto w-[901px] max-w-full py-5 max-lg:px-4 lg:h-[298px] lg:py-0 font-sans mb-10">
+            <div class="flex flex-row gap-10 max-lg:flex-col max-lg:items-center">
                 <?php if ([] === $attendance) { ?>
                     <p class="text-center text-[12px] text-slate-600">Dokter kosong.</p>
                 <?php } ?>
@@ -127,9 +134,9 @@ $hari = [
                     $end = null !== ($medis['end_time'] ?? null) ? substr((string) $medis['end_time'], 0, 5) : '';
                     $hours = ('' !== $start && '' !== $end) ? $start.' - '.$end : '-';
                     ?>
-                    <div class="flex flex-col items-center overflow-hidden  gap-4 rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105  hover:border-teal-500">
+                    <div class="flex flex-col items-center overflow-hidden  gap-4 max-lg:w-80 max-lg:max-w-full rounded-4xl bg-gradient-to-br from-white/80 to-white/50 backdrop-blur-md border border-white/20 transition-all duration-200 hover:scale-105  hover:border-teal-500">
 
-                        <img src="/images/placeholder.jpg" class="w-80 aspect-[4.2/4.1] object-cover border-b border-white/20">
+                        <img src="/images/guest.png" class="w-80 max-w-full aspect-[4.2/4.1] object-cover border-b border-white/20">
 
                         <?php
                         $serviceColors = [
@@ -145,11 +152,11 @@ $hari = [
                             <?php echo e($serviceName); ?>
                         </span>
 
-                        <span class="min-w-0  truncate text-base font-medium text-black">
+                        <span class="min-w-0 max-w-full px-4 truncate text-base font-medium text-black">
                             <?php echo e((string) $medis['full_name']); ?>
                         </span>
 
-                        <span class="min-w-0 pb-4 truncate text-sm font-light text-black">
+                        <span class="min-w-0 max-w-full px-4 pb-4 truncate text-sm font-light text-black">
                             <?php echo e($hours); ?>
                         </span>
 

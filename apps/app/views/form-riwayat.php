@@ -21,7 +21,7 @@ $error = $error ?? null;
 
     <div class="relative w-full  min-h-screen flex flex-col items-center justify-center">
         <div
-            class=" w-[340px] min-h-[480px] rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px]  px-6 pb-8"
+            class=" w-[340px] rounded-3xl bg-gradient-to-br from-white/80 to-white/60 backdrop-blur-[10px]  px-6 pb-8"
             style="box-shadow: -10px 15px 10px 0 rgba(0,0,0,0.1);">
 
             <h1 class="text-3xl pt-6 flex justify-center font-bold text-slate-900">Portal Pasien</h1>
@@ -96,7 +96,7 @@ $error = $error ?? null;
 
                  <div class="flex justify-end w-full px-6 mt-1"
                                         x-data="{ open: false }">
-                                        <button type="button" class="text-teal-500 text-[14px] font-medium hover:text-teal-800 hover:underline"
+                                        <button type="button" class="text-teal-500 text-[14px] font-medium hover:text-teal-800 hover:underline max-lg:hidden"
                                             @click="open = !open"
                                             :aria-expanded="open"
                                             aria-haspopup="true">Bantuan?</button>
@@ -127,7 +127,7 @@ $error = $error ?? null;
                                         </template>
                                     </div>
 
-                <div class="flex flex-col items-center gap-2 mt-6 w-full">
+                <div class="flex flex-col items-center gap-2 mt-8 w-full">
                     <button type="submit" class="w-[188px] h-[52px] smooth-corners-md rounded-3xl bg-teal-500 flex flex-row gap-2 items-center justify-center hover:bg-teal-600 transition-colors shadow-md">
                         <p class="text-base font-semibold text-white">Cari</p>
                         <i class="ph ph-magnifying-glass text-white text-[18px]"></i>
