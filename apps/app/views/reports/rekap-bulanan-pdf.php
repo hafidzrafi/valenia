@@ -192,10 +192,9 @@ $fontDir = app_path('public/fonts');
         }
         table.grid tr.tail > td { height: 12pt; padding: 0; font-size: 0; line-height: 0; }
 
-        .notes { margin-top: 12pt; font-size: 8.25pt; line-height: 9pt; }
+        .notes { margin-top: 10.8pt; font-size: 8.25pt; line-height: 9pt; }
         .notes .title { font-weight: bold; }
         .notes .item { padding-left: 31.9pt; text-indent: -16.2pt; }
-        .notes .closing { padding-left: 33.7pt; }
     </style>
 </head>
 <body>
@@ -264,7 +263,7 @@ $fontDir = app_path('public/fonts');
         <div class="title">Keterangan :</div>
         <div class="item">1) Angka dihitung dari kunjungan terdaftar per tanggal antrean, di luar kunjungan yang dibatalkan. Tanda "-" berarti tidak ada kunjungan.</div>
         <div class="item">2) Dicetak pada <?php echo e($generatedAt); ?> oleh <?php echo e($actorName); ?>.</div>
-        <div class="closing">Dokumen dihasilkan otomatis oleh VALENIA.</div>
+        <div class="item">3) Dokumen dihasilkan otomatis oleh VALENIA.</div>
     </div>
 </body>
 </html>
