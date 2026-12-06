@@ -83,6 +83,19 @@ final class ReportHelpersTest extends TestCase
         }
     }
 
+    public function testWeekSpansStartMidWeekWhenTheMonthDoes(): void
+    {
+        $weeks = \report_week_spans('2026-12-01', '2026-12-31');
+
+        self::assertCount(5, $weeks);
+        self::assertSame('2026-12-01', $weeks[0]['start']);
+        self::assertSame('2026-12-06', $weeks[0]['end']);
+        self::assertSame('2026-12-07', $weeks[1]['start']);
+        self::assertSame('2026-12-13', $weeks[1]['end']);
+        self::assertSame('2026-12-28', $weeks[4]['start']);
+        self::assertSame('2026-12-31', $weeks[4]['end']);
+    }
+
     public function testWeekSpansClipACustomRange(): void
     {
         $weeks = \report_week_spans('1987-06-08', '1987-06-21');
