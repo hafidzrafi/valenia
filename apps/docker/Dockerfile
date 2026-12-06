@@ -10,12 +10,15 @@
 # ---------------------------------------------------------------- php runtime
 FROM php:8.5.12-fpm-alpine3.24 AS php-runtime
 
-# Compile pdo_pgsql with temporary build dependencies, then drop them in the
-# same layer so postgresql-dev never ships in the image.
-RUN apk add --no-cache --virtual .build-deps $PHPIZE_DEPS postgresql-dev \
-    && docker-php-ext-install pdo_pgsql \
+# Compile pdo_pgsql and GD (dompdf renders PNG assets such as the clinic logo)
+# with temporary build dependencies, then drop them in the same layer so the
+# development headers never ship in the runtime image.
+RUN apk add --no-cache --virtual .build-deps \
+        $PHPIZE_DEPS postgresql-dev libpng-dev libjpeg-turbo-dev freetype-dev \
+    && docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_pgsql gd \
     && apk del .build-deps \
-    && apk add --no-cache libpq
+    && apk add --no-cache libpq libpng libjpeg-turbo freetype
 
 WORKDIR /srv
 
