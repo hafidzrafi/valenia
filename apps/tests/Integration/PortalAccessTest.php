@@ -40,6 +40,40 @@ final class PortalAccessTest extends DatabaseTestCase
         self::assertFalse(portal_unlock_blocked($identity));
     }
 
+    public function testThrottledEventsDoNotExtendTheLockout(): void
+    {
+        $identity = '6'.str_pad((string) random_int(0, 99999999999), 11, '0', STR_PAD_LEFT);
+
+        for ($i = 0; $i < 4; ++$i) {
+            portal_access_log('unlock_failure', $identity);
+        }
+
+        portal_access_log('unlock_throttled', $identity);
+
+        self::assertFalse(portal_unlock_blocked($identity));
+    }
+
+    public function testTheIpCapBlocksNewIdentities(): void
+    {
+        $previous = $_SERVER['REMOTE_ADDR'] ?? null;
+        $_SERVER['REMOTE_ADDR'] = '203.0.113.9';
+
+        try {
+            for ($i = 0; $i < 20; ++$i) {
+                $identity = '5'.str_pad((string) $i, 11, '0', STR_PAD_LEFT);
+                portal_access_log('unlock_failure', $identity);
+            }
+
+            self::assertTrue(portal_unlock_blocked('599999999999'));
+        } finally {
+            if (null === $previous) {
+                unset($_SERVER['REMOTE_ADDR']);
+            } else {
+                $_SERVER['REMOTE_ADDR'] = $previous;
+            }
+        }
+    }
+
     public function testThrottleWindowIgnoresOldFailures(): void
     {
         $identity = '7'.str_pad((string) random_int(0, 99999999999), 11, '0', STR_PAD_LEFT);

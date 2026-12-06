@@ -324,6 +324,12 @@ function find_patient_for_portal(string $identityNumber, string $birthDate): ?ar
 
 function unlock_portal(string $patientId): void
 {
+    // Rotate the session id when an anonymous visit is elevated to a
+    // patient-specific portal session (session fixation defence).
+    if (PHP_SESSION_ACTIVE === session_status()) {
+        session_regenerate_id(true);
+    }
+
     $_SESSION['portal_patient_id'] = $patientId;
     $_SESSION['portal_unlocked_at'] = time();
 }
