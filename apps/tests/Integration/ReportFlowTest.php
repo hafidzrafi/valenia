@@ -55,6 +55,22 @@ final class ReportFlowTest extends DatabaseTestCase
         self::assertSame(3, $snapshot['totals']['total']);
     }
 
+    public function testSnapshotBucketsVisitsIntoMondayWeeks(): void
+    {
+        $patient = $this->createPatient('940000000009');
+        $umum = $this->serviceId('Poli Umum');
+
+        $this->visitOn('2026-12-01', $umum, 'selesai', $patient);
+        $this->visitOn('2026-12-06', $umum, 'selesai', $patient);
+        $this->visitOn('2026-12-07', $umum, 'selesai', $patient);
+
+        $snapshot = \report_build_snapshot('2026-12-01', '2026-12-31', null);
+
+        self::assertSame(2, $snapshot['weeks'][0]['umum']);
+        self::assertSame(1, $snapshot['weeks'][1]['umum']);
+        self::assertSame(0, $snapshot['weeks'][2]['umum']);
+    }
+
     public function testSnapshotExcludesCancelledVisitsAndVisitsOutsideTheRange(): void
     {
         $patient = $this->createPatient('940000000002');

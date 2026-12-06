@@ -6,10 +6,9 @@ declare(strict_types=1);
  * Monthly report helpers: period parsing, week bucketing, aggregation, and the
  * export metadata payload.
  *
- * A period is any start/end pair. Weeks are 7 day chunks counted from the
- * start, so a full month yields Minggu 1 (1-7), Minggu 2 (8-14), and so on.
- * This matches the labels used by the report table without ISO weeks bleeding
- * into adjacent months.
+ * A period is any start/end pair. Weeks run Monday to Sunday, and the first
+ * one is clipped to the period start: December 2026 yields Minggu 1 (1-6),
+ * Minggu 2 (7-13). This is the split the approved report format uses.
  *
  * Counts are registered visits per queue_date, excluding 'batal' and 'expired'.
  * A patient who registered and is still waiting did come, so 'menunggu' is
@@ -132,7 +131,7 @@ function report_timestamp(?DateTimeImmutable $now = null): string
 }
 
 /**
- * Split a period into 7 day buckets counted from the start.
+ * Split a period into Monday to Sunday weeks, the first one clipped to start.
  *
  * @return list<array{week: int, label: string, start: string, end: string}>
  */
@@ -151,7 +150,7 @@ function report_week_spans(string $start, string $end): array
     $number = 1;
 
     while ($cursor <= $limit) {
-        $weekEnd = $cursor->modify('+6 days');
+        $weekEnd = $cursor->modify('+'.(7 - (int) $cursor->format('N')).' days');
 
         if ($weekEnd > $limit) {
             $weekEnd = $limit;
@@ -169,6 +168,14 @@ function report_week_spans(string $start, string $end): array
     }
 
     return $weeks;
+}
+
+/** The Monday of the week holding a Y-m-d date. */
+function report_monday_of(string $date): string
+{
+    $parsed = new DateTimeImmutable($date);
+
+    return $parsed->modify('-'.((int) $parsed->format('N') - 1).' days')->format('Y-m-d');
 }
 
 /** Inclusive day count between two valid Y-m-d dates, or 0 when invalid. */
@@ -273,12 +280,25 @@ function report_build_snapshot(string $start, string $end, ?string $serviceSlug)
     }
 
     $index = [];
+    $weekOfMonday = [];
 
     foreach ($weeks as $position => $week) {
         $index[$week['week']] = $position;
+
+        /*
+         * Weeks are keyed by their Monday, but the first one starts mid-week, so
+         * its dates bucket under the Monday before the period.
+         */
+        $monday = new DateTimeImmutable(report_monday_of($week['start']));
+        $lastMonday = new DateTimeImmutable(report_monday_of($week['end']));
+
+        while ($monday <= $lastMonday) {
+            $weekOfMonday[$monday->format('Y-m-d')] = $week['week'];
+            $monday = $monday->modify('+7 days');
+        }
     }
 
-    $sql = "SELECT ((v.queue_date - CAST(:bucket_start AS date)) / 7) + 1 AS week_no,
+    $sql = "SELECT date_trunc('week', v.queue_date)::date AS week_start,
                    s.name AS service_name,
                    count(*) AS total
             FROM visits v
@@ -286,7 +306,6 @@ function report_build_snapshot(string $start, string $end, ?string $serviceSlug)
             WHERE v.queue_date BETWEEN CAST(:range_start AS date) AND CAST(:range_end AS date)
               AND v.status NOT IN ('batal', 'expired')";
     $params = [
-        'bucket_start' => $start,
         'range_start' => $start,
         'range_end' => $end,
     ];
@@ -302,7 +321,7 @@ function report_build_snapshot(string $start, string $end, ?string $serviceSlug)
     $stmt->execute($params);
 
     foreach ($stmt->fetchAll() as $row) {
-        $weekNumber = (int) ($row['week_no'] ?? 0);
+        $weekNumber = $weekOfMonday[(string) ($row['week_start'] ?? '')] ?? 0;
         $serviceName = (string) ($row['service_name'] ?? '');
         $slug = array_search($serviceName, REPORT_SERVICES, true);
 
