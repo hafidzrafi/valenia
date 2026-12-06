@@ -6,8 +6,8 @@ declare(strict_types=1);
  * /admin/profil: profil pengguna yang sedang login (VALENIA-44).
  *
  * Menampilkan data akun, aktivitas terbaru, dan dialog ganti password. Ganti
- * password memakai change_password() dari lib/auth.php. Ubah profil dan daftar
- * aktivitas masih tampilan saja karena belum ada fungsi dari backend.
+ * password memakai change_password() dari lib/auth.php. Aktivitas terbaru
+ * dibaca dari auth_events dan audit_logs melalui lib/activity.php.
  */
 $render = static function (Request $request, ?string $error = null): string {
     $user = current_user() ?? [];
@@ -48,14 +48,11 @@ $render = static function (Request $request, ?string $error = null): string {
         };
     }
 
-    // TODO(backend): ganti dengan aktivitas asli milik akun ini.
-    $aktivitas = [
-        ['ikon' => 'ph-sign-in', 'judul' => 'Login ke sistem', 'detail' => 'Akses dari perangkat Chrome, Windows', 'waktu' => 'Hari ini, 08:15'],
-        ['ikon' => 'ph-user-plus', 'judul' => 'Menambahkan antrian pasien baru', 'detail' => 'Antrian Poli Umum, nomor A-012', 'waktu' => 'Hari ini, 08:32'],
-        ['ikon' => 'ph-calendar-dots', 'judul' => 'Mengubah jadwal tenaga medis', 'detail' => 'Jadwal praktik Poli Umum', 'waktu' => 'Kemarin, 15:40'],
-        ['ikon' => 'ph-database', 'judul' => 'Memperbarui data master', 'detail' => 'Data dokter', 'waktu' => 'Kemarin, 10:05'],
-        ['ikon' => 'ph-chart-bar', 'judul' => 'Mengunduh rekap bulanan', 'detail' => 'Rekap bulan Oktober', 'waktu' => '14 Nov, 09:20'],
-    ];
+    $aktivitas = user_recent_activity(
+        (string) $request->attribute('user_id'),
+        (string) $request->attribute('user'),
+        5,
+    );
 
     return view('admin.profil', [
         'title' => 'Profil Pengguna',

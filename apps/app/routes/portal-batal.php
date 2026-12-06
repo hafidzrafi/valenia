@@ -13,6 +13,15 @@ return [
         $visitId = (string) request_input('visit_id', '');
         $cancelled = '' !== $visitId && cancel_portal_visit((string) $patient['id'], $visitId);
 
+        if ($cancelled) {
+            portal_access_log(
+                'cancel',
+                (string) ($patient['identity_number'] ?? ''),
+                (string) $patient['id'],
+                $visitId,
+            );
+        }
+
         $_SESSION['portal_flash'] = $cancelled
             ? 'Antrean berhasil dibatalkan.'
             : 'Antrean tidak dapat dibatalkan.';
