@@ -25,13 +25,13 @@ function report_render_pdf(array $snapshot, string $generatedAt, string $actorNa
     $options->setChroot(app_path());
     $options->setTempDir(report_pdf_temp_dir());
     $options->setIsRemoteEnabled(false);
-    $options->setDefaultFont('DejaVu Sans');
+    $options->setDefaultFont('Carlito');
 
     $dompdf = new Dompdf($options);
     $dompdf->loadHtml($html, 'UTF-8');
     $dompdf->setPaper('A4', 'portrait');
     $dompdf->render();
-    report_pdf_draw_footer($dompdf, $generatedAt, $actorName);
+    report_pdf_draw_footer($dompdf);
 
     return $dompdf->output();
 }
@@ -44,22 +44,21 @@ function report_render_pdf(array $snapshot, string $generatedAt, string $actorNa
  * callback cannot do this: it receives the page count, not the current page,
  * so every page would be stamped with the same number.
  */
-function report_pdf_draw_footer(Dompdf $dompdf, string $generatedAt, string $actorName): void
+function report_pdf_draw_footer(Dompdf $dompdf): void
 {
     $canvas = $dompdf->getCanvas();
     $fontMetrics = $dompdf->getFontMetrics();
-    $font = $fontMetrics->getFont('DejaVu Sans');
+    $font = $fontMetrics->getFont('Carlito', 'normal') ?? $fontMetrics->getFont('DejaVu Sans');
     $size = 7.5;
-    $ink = [0.322, 0.412, 0.400];
+    $ink = [0.329, 0.329, 0.329];
 
-    // A4 is 595.28pt wide; the 16mm side margin is 45.35pt.
-    $left = 45.35;
-    $right = $canvas->get_width() - 45.35;
-    $ruleY = $canvas->get_height() - 41.89;
-    $baseline = $ruleY + 12.0;
+    // A4 is 595.28pt wide; the 48.75pt side margin matches the page body.
+    $left = 48.75;
+    $right = $canvas->get_width() - 48.75;
+    $ruleY = $canvas->get_height() - 46.0;
+    $baseline = $ruleY + 11.0;
 
-    $canvas->page_line($left, $ruleY, $right, $ruleY, [0.843, 0.898, 0.886], 0.7);
-    $canvas->page_text($left, $baseline, 'Dicetak '.$generatedAt.' oleh '.$actorName, $font, $size, $ink);
+    $canvas->page_line($left, $ruleY, $right, $ruleY, [0.851, 0.851, 0.851], 0.7);
 
     // Measure against the last page so the widest label keeps the right edge.
     $widest = 'Halaman '.$canvas->get_page_count().' / '.$canvas->get_page_count();

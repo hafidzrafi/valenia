@@ -3,9 +3,9 @@
 /**
  * Standalone PDF template for the monthly recap.
  *
- * Rendered by dompdf, so there is no Tailwind and no shared layout. dompdf
- * ignores flex and grid, so every column here is a table cell. Every value is
- * escaped and every number is cast to int before output.
+ * Laid out for dompdf, which ignores flex and grid: every column is a table
+ * cell and every measurement is in points. Geometry follows the format the
+ * team approved, so the numbers below are not free choices.
  *
  * @var array<string, mixed> $snapshot
  * @var string               $generatedAt
@@ -24,14 +24,8 @@ $columns = null !== $serviceSlug && isset(REPORT_SERVICES[$serviceSlug])
     ? [$serviceSlug => REPORT_SERVICES[$serviceSlug]]
     : REPORT_SERVICES;
 
-/*
- * The summary strip has room for the full poli name; the table columns do not,
- * and "Konseling/Psikologi" would push the numbers out of alignment.
- */
-$shortLabels = ['umum' => 'Umum', 'gigi' => 'Gigi', 'konseling' => 'Konseling'];
-
-$weeksSource = $snapshot['weeks'] ?? null;
 $weeks = [];
+$weeksSource = $snapshot['weeks'] ?? null;
 
 if (is_array($weeksSource)) {
     foreach ($weeksSource as $week) {
@@ -40,6 +34,7 @@ if (is_array($weeksSource)) {
         }
 
         $weeks[] = [
+            'week' => (int) ($week['week'] ?? 0),
             'label' => (string) ($week['label'] ?? ''),
             'start' => (string) ($week['start'] ?? ''),
             'end' => (string) ($week['end'] ?? ''),
@@ -51,253 +46,225 @@ if (is_array($weeksSource)) {
     }
 }
 
-/*
- * Consecutive weeks without a single visit collapse into one row. A period that
- * ends mid-month otherwise spends its last rows on zeroes, and the reader has
- * to work out that the gap is a real result and not a missing page.
- */
-$rows = [];
-$gap = null;
-
-foreach ($weeks as $week) {
-    if (0 === $week['total']) {
-        $gap = null === $gap
-            ? ['first' => $week, 'last' => $week]
-            : ['first' => $gap['first'], 'last' => $week];
-
-        continue;
-    }
-
-    if (null !== $gap) {
-        $rows[] = ['gap' => $gap];
-        $gap = null;
-    }
-
-    $rows[] = ['gap' => null, 'week' => $week];
-}
-
-if (null !== $gap) {
-    $rows[] = ['gap' => $gap];
-}
-
-$totalsSource = $snapshot['totals'] ?? null;
-$totals = is_array($totalsSource) ? $totalsSource : [];
-
+$totals = $snapshot['totals'] ?? null;
+$totals = is_array($totals) ? $totals : [];
 $totalAll = (int) ($totals['total'] ?? 0);
 
-$summary = [['label' => 'Total kunjungan', 'count' => $totalAll]];
+$countFor = static function (array $row, string $slug): int {
+    return 'umum' === $slug
+        ? $row['umum']
+        : ('gigi' === $slug ? $row['gigi'] : $row['konseling']);
+};
 
-/*
- * A single-poli report has one column, and its count always equals the total.
- * Repeating the same number in two cards tells the reader nothing.
- */
-if (count($columns) > 1) {
-    foreach ($columns as $slug => $name) {
-        $summary[] = [
-            'label' => $name,
-            'count' => 'umum' === $slug
-                ? (int) ($totals['umum'] ?? 0)
-                : ('gigi' === $slug ? (int) ($totals['gigi'] ?? 0) : (int) ($totals['konseling'] ?? 0)),
-        ];
-    }
-}
-
-$format = static fn (int $value): string => number_format($value, 0, ',', '.');
+/** A dash reads as "no visits"; a formatted zero would read as a measured value. */
+$format = static fn (int $value): string => 0 === $value ? '-' : number_format($value, 0, ',', '.');
 
 $periodLabel = '' === $periodStart
     ? '-'
-    : report_date_label($periodStart).' – '.report_date_label($periodEnd);
+    : report_date_label($periodStart).' sampai '.report_date_label($periodEnd);
 
-$logoPath = app_path('public/images/valenia-logo.svg');
+$columnWidths = count($columns) > 1 ? [42.82, 15.07, 14.97, 15.09, 12.05] : [54.9, 22.55, 22.55];
+$span = count($columns) + 2;
+
+$logoPath = app_path('public/images/polinema-logo.png');
+$fontDir = app_path('public/fonts');
 ?>
 <!doctype html>
 <html lang="id">
 <head>
     <meta charset="utf-8">
-    <title>Rekap Kunjungan</title>
+    <title>Laporan Rekap Kunjungan Bulanan</title>
     <style>
-        @page { margin: 15mm 16mm 20mm 16mm; }
+        /*
+         * Carlito is metric-compatible with Calibri, the font the approved
+         * format was written in. dompdf takes a single family per rule: a
+         * comma list is read as one unknown name and falls back to DejaVu.
+         */
+        @font-face {
+            font-family: Carlito;
+            font-style: normal;
+            font-weight: normal;
+            src: url("<?php echo e($fontDir); ?>/Carlito-Regular.ttf") format("truetype");
+        }
+        @font-face {
+            font-family: Carlito;
+            font-style: normal;
+            font-weight: bold;
+            src: url("<?php echo e($fontDir); ?>/Carlito-Bold.ttf") format("truetype");
+        }
+        @font-face {
+            font-family: Carlito;
+            font-style: italic;
+            font-weight: normal;
+            src: url("<?php echo e($fontDir); ?>/Carlito-Italic.ttf") format("truetype");
+        }
+
+        @page { margin: 58pt 48.75pt 55pt 48.75pt; }
 
         body {
             margin: 0;
-            font-family: "DejaVu Sans", sans-serif;
-            font-size: 9.5pt;
-            line-height: 1.45;
-            color: #10302c;
+            padding-top: 3.6pt;
+            font-family: Carlito;
+            font-size: 9.375pt;
+            line-height: 1.2;
+            color: #000000;
         }
 
-        table { border-collapse: collapse; }
+        table { border-collapse: collapse; width: 100%; }
 
-        /* Masthead */
-        table.masthead { width: 100%; }
-        table.masthead td { vertical-align: bottom; padding: 0; }
-        table.masthead td.logo { width: 42pt; }
-        table.masthead img { width: 34pt; }
-        .wordmark {
-            font-size: 15pt;
-            font-weight: bold;
-            letter-spacing: 0.16em;
-            color: #2a9c8e;
-        }
-        .institution {
+        /* Letterhead: four lines on the left, the emblem on the right. */
+        table.head td { padding: 0; vertical-align: top; }
+        table.head td.brand { width: 61.5pt; text-align: right; }
+        table.head td.brand img { width: 61.5pt; height: 61.5pt; }
+        .line { font-size: 9.75pt; line-height: 1.15; }
+        .line.strong { font-weight: bold; }
+
+        .unit {
+            margin: 24pt 0 3.1pt;
             text-align: right;
-            font-size: 8pt;
-            line-height: 1.4;
-            color: #526966;
+            font-size: 8.25pt;
+            font-style: italic;
+            line-height: 1;
         }
-        .rule { margin: 7pt 0 0; border-top: 1.4pt solid #2a9c8e; }
 
-        h1 { margin: 22pt 0 0; font-size: 19pt; line-height: 1.2; letter-spacing: -0.01em; }
-        .period { margin: 3pt 0 0; font-size: 10pt; color: #526966; }
+        /* Fixed layout takes its column widths from the first row's cells. */
+        table.grid { border: 0.75pt solid #000000; border-collapse: collapse; table-layout: fixed; }
+        table.grid th, table.grid td { border-left: 0.75pt solid #000000; }
+        table.grid .first { border-left: 0; }
 
-        /* Summary strip: one frame, four cells, hairline dividers. */
-        table.summary { width: 100%; margin: 20pt 0 0; border: 0.7pt solid #d7e5e2; background: #f1f7f5; }
-        table.summary td { padding: 11pt 12pt; vertical-align: top; }
-        table.summary td + td { border-left: 0.7pt solid #d7e5e2; }
-        table.summary .count { font-size: 15pt; font-weight: bold; line-height: 1.1; }
-        table.summary .label { margin: 2pt 0 0; font-size: 7.5pt; color: #526966; }
-
-        /* Data table: horizontal hairlines only, so it reads as a report. */
-        table.data { width: 100%; margin: 22pt 0 0; }
-        table.data th {
-            padding: 0 0 7pt;
-            font-size: 7.5pt;
+        table.grid thead th {
+            height: 38pt;
+            line-height: 12.55pt;
+            padding: 0 4.5pt;
+            background-color: #0a4a3a;
+            color: #ffffff;
+            font-size: 9.375pt;
             font-weight: bold;
-            letter-spacing: 0.04em;
-            text-transform: uppercase;
-            color: #526966;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+        table.grid tr.scope > th {
+            height: 0;
+            line-height: 11.35pt;
+            border-bottom: 0.75pt solid #000000;
+            padding: 0 5pt;
+            background-color: #d9d9d9;
+            color: #000000;
+            font-size: 9.375pt;
+            font-weight: normal;
             text-align: left;
-            border-bottom: 1pt solid #10302c;
+            vertical-align: middle;
         }
-        table.data th.num, table.data td.num { text-align: right; padding-left: 16pt; }
-        table.data .period { text-align: left; padding-left: 0; }
-        table.data td { padding: 10pt 0; border-bottom: 0.7pt solid #d7e5e2; vertical-align: top; }
-        table.data td.week { font-weight: bold; }
-        table.data .span { display: block; font-size: 7.5pt; font-weight: normal; color: #526966; }
-        table.data tr.total td {
-            padding-top: 11pt;
-            border-bottom: 0;
-            border-top: 1pt solid #10302c;
-            font-weight: bold;
-            font-size: 10pt;
-        }
-        table.data td.gap-label { color: #526966; }
 
-        .note { margin: 18pt 0 0; font-size: 7.5pt; line-height: 1.5; color: #526966; }
+        table.grid tr.week > td { height: 26.03pt; line-height: 7.5pt; vertical-align: middle; }
+        table.grid td.period { padding: 0 4.5pt; }
+        table.grid td.period .no { padding-right: 18.5pt; }
+        table.grid td.period .dates { padding-left: 28pt; }
+        table.grid td.num { padding: 0 4.5pt; text-align: right; }
+        table.grid .label { font-weight: bold; line-height: 7.5pt; }
+        table.grid .span { font-size: 8.25pt; color: #545454; line-height: 7.5pt; }
+
+        table.grid tr.gap > td {
+            height: 11.25pt;
+            padding: 0;
+            font-size: 0;
+            line-height: 0;
+            border-top: 0.75pt solid #000000;
+            border-bottom: 0.75pt solid #000000;
+        }
+
+        table.grid tr.total > td {
+            height: 18.6pt;
+            line-height: 12.55pt;
+            padding: 0 4.5pt;
+            font-weight: bold;
+            vertical-align: middle;
+            border-bottom: 0.75pt solid #000000;
+        }
+
+        table.grid tr.none > td {
+            height: 19.3pt;
+            line-height: 12.55pt;
+            padding: 0 5pt;
+            font-style: italic;
+            vertical-align: middle;
+        }
+        table.grid tr.tail > td { height: 12pt; padding: 0; font-size: 0; line-height: 0; }
+
+        .notes { margin-top: 12pt; font-size: 8.25pt; line-height: 9pt; }
+        .notes .title { font-weight: bold; }
+        .notes .item { padding-left: 31.9pt; text-indent: -16.2pt; }
+        .notes .closing { padding-left: 33.7pt; }
     </style>
 </head>
 <body>
-    <table class="masthead">
+    <table class="head">
         <tr>
-            <td class="logo"><img src="<?php echo e($logoPath); ?>" alt=""></td>
-            <td><span class="wordmark">VALENIA</span></td>
-            <td class="institution">
-                Poliklinik Politeknik Negeri Malang<br>
-                Laporan rekapitulasi kunjungan
+            <td>
+                <div class="line strong">Poliklinik Politeknik Negeri Malang</div>
+                <div class="line strong">LAPORAN REKAP KUNJUNGAN BULANAN</div>
+                <div class="line">Periode: <?php echo e($periodLabel); ?></div>
+                <div class="line">Poli: <?php echo e($serviceName); ?></div>
             </td>
-        </tr>
-    </table>
-    <div class="rule"></div>
-
-    <h1>Laporan Rekap Kunjungan</h1>
-    <p class="period"><?php echo e($periodLabel); ?> &middot; <?php echo e($serviceName); ?></p>
-
-    <table class="summary">
-        <tr>
-            <?php foreach ($summary as $item) { ?>
-                <td>
-                    <div class="count"><?php echo e($format((int) $item['count'])); ?></div>
-                    <p class="label"><?php echo e($item['label']); ?></p>
-                </td>
-            <?php } ?>
+            <td class="brand"><img src="<?php echo e($logoPath); ?>" alt=""></td>
         </tr>
     </table>
 
-    <table class="data">
-        <colgroup>
-            <col style="width:44%">
-            <?php foreach ($columns as $slug => $name) { ?>
-                <col style="width:<?php echo 56 / (count($columns) + 1); ?>%">
-            <?php } ?>
-            <col style="width:<?php echo 56 / (count($columns) + 1); ?>%">
-        </colgroup>
+    <p class="unit">dalam jumlah kunjungan</p>
+
+    <table class="grid">
         <thead>
             <tr>
-                <th class="period">Periode</th>
+                <th class="first" style="width:<?php echo e((string) $columnWidths[0]); ?>%">PERIODE</th>
+                <?php $index = 1; ?>
                 <?php foreach ($columns as $slug => $name) { ?>
-                    <th class="num"><?php echo e($shortLabels[$slug] ?? $name); ?></th>
+                    <th style="width:<?php echo e((string) $columnWidths[$index]); ?>%"><?php echo str_replace('/', '/<br>', e(mb_strtoupper($name))); ?></th>
+                    <?php ++$index; ?>
                 <?php } ?>
-                <th class="num">Total</th>
+                <th style="width:<?php echo e((string) $columnWidths[$index]); ?>%">TOTAL</th>
+            </tr>
+            <tr class="scope">
+                <th class="first" colspan="<?php echo e((string) $span); ?>">RINCIAN KUNJUNGAN PER MINGGU</th>
             </tr>
         </thead>
         <tbody>
-            <?php foreach ($rows as $row) { ?>
-                <?php if (null !== $row['gap']) { ?>
-                    <?php
-                    $first = $row['gap']['first'];
-                    $last = $row['gap']['last'];
-                    $gapLabel = $first['label'] === $last['label']
-                        ? $first['label']
-                        : $first['label'].' – '.$last['label'];
-                    ?>
-                    <tr>
-                        <td class="gap-label">
-                            <?php echo e($gapLabel); ?> tanpa kunjungan
-                            <span class="span">
-                                <?php echo e(report_date_label($first['start'])); ?>
-                                sampai
-                                <?php echo e(report_date_label($last['end'])); ?>
-                            </span>
-                        </td>
-                        <?php foreach ($columns as $slug => $name) { ?>
-                            <td class="num gap-label">&ndash;</td>
-                        <?php } ?>
-                        <td class="num gap-label">&ndash;</td>
-                    </tr>
-                <?php } else { ?>
-                    <?php $week = $row['week']; ?>
-                    <tr>
-                        <td class="week">
-                            <?php echo e($week['label']); ?>
-                            <span class="span">
-                                <?php echo e(report_date_label($week['start'])); ?>
-                                sampai
-                                <?php echo e(report_date_label($week['end'])); ?>
-                            </span>
-                        </td>
-                        <?php foreach ($columns as $slug => $name) { ?>
-                            <?php
-                            $count = 'umum' === $slug
-                                ? $week['umum']
-                                : ('gigi' === $slug ? $week['gigi'] : $week['konseling']);
-                            ?>
-                            <td class="num"><?php echo e($format($count)); ?></td>
-                        <?php } ?>
-                        <td class="num"><?php echo e($format($week['total'])); ?></td>
-                    </tr>
-                <?php } ?>
+            <?php foreach ($weeks as $week) { ?>
+                <tr class="week">
+                    <td class="period first"><span class="label no"><?php echo e((string) $week['week']); ?>.</span><span class="label"><?php echo e($week['label']); ?></span><br><span class="span dates"><?php echo e(report_date_label($week['start'])); ?> sampai <?php echo e(report_date_label($week['end'])); ?></span></td>
+                    <?php foreach ($columns as $slug => $name) { ?>
+                        <td class="num"><?php echo e($format($countFor($week, $slug))); ?></td>
+                    <?php } ?>
+                    <td class="num"><?php echo e($format($week['total'])); ?></td>
+                </tr>
             <?php } ?>
-        </tbody>
-        <tfoot>
+            <tr class="gap">
+                <td class="first" colspan="<?php echo e((string) $span); ?>">&nbsp;</td>
+            </tr>
             <tr class="total">
-                <td>Total</td>
+                <td class="first">TOTAL KUNJUNGAN</td>
                 <?php foreach ($columns as $slug => $name) { ?>
-                    <?php
-                    $count = 'umum' === $slug
-                        ? (int) ($totals['umum'] ?? 0)
-                        : ('gigi' === $slug ? (int) ($totals['gigi'] ?? 0) : (int) ($totals['konseling'] ?? 0));
-                    ?>
-                    <td class="num"><?php echo e($format($count)); ?></td>
+                    <td class="num"><?php echo e($format($countFor($totals, $slug))); ?></td>
                 <?php } ?>
                 <td class="num"><?php echo e($format($totalAll)); ?></td>
             </tr>
-        </tfoot>
+            <?php if (0 === $totalAll) { ?>
+                <tr class="none">
+                    <td class="first" colspan="<?php echo e((string) $span); ?>">Belum ada kunjungan pada periode ini.</td>
+                </tr>
+            <?php } else { ?>
+                <tr class="tail">
+                    <td class="first" colspan="<?php echo e((string) $span); ?>"></td>
+                </tr>
+            <?php } ?>
+        </tbody>
     </table>
 
-    <p class="note">
-        Angka dihitung dari kunjungan terdaftar menurut tanggal antrean, di luar kunjungan yang
-        dibatalkan atau kedaluwarsa. Dokumen ini dihasilkan otomatis oleh VALENIA.
-    </p>
-
+    <div class="notes">
+        <div class="title">Keterangan :</div>
+        <div class="item">1) Angka dihitung dari kunjungan terdaftar per tanggal antrean, di luar kunjungan yang dibatalkan. Tanda "-" berarti tidak ada kunjungan.</div>
+        <div class="item">2) Dicetak pada <?php echo e($generatedAt); ?> oleh <?php echo e($actorName); ?>.</div>
+        <div class="closing">Dokumen dihasilkan otomatis oleh VALENIA.</div>
+    </div>
 </body>
 </html>
