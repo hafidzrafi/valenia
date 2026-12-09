@@ -13,4 +13,7 @@ return [
         'KONSELING' => 'Konseling/Psikologi',
     ],
     'portal_ttl_seconds' => 900,
+    'portal_rate_limit_attempts' => 5,
+    'portal_rate_limit_ip_attempts' => 20,
+    'portal_rate_limit_window_seconds' => 900,
 ];

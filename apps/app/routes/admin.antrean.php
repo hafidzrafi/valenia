@@ -34,7 +34,7 @@ return [
 
     'POST' => static function (Request $request): Response {
         $actorId = (string) $request->attribute('user_id');
-        $action = (string) (request_input('action') ?? 'advance');
+        $action = (string) (request_input('action') ?? '');
 
         if ('serve' === $action || 'cancel' === $action) {
             $visitId = (string) (request_input('visit_id') ?? '');
@@ -50,6 +50,10 @@ return [
                 : (string) $result['error']);
 
             return redirect('/admin/antrean');
+        }
+
+        if ('advance' !== $action) {
+            return new Response('Aksi tidak dikenal.', 422);
         }
 
         $serviceId = (int) (request_input('service_id', '0') ?? '0');

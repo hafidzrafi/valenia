@@ -13,6 +13,12 @@ return [
         $page = max(1, (int) (request_input('page', '1') ?? '1'));
         $visit = request_input('visit');
         $data = portal_data((string) $patient['id'], $visit, $page);
+        portal_access_log(
+            'open',
+            (string) ($patient['identity_number'] ?? ''),
+            (string) $patient['id'],
+            is_string($visit) ? $visit : null,
+        );
         $flash = $_SESSION['portal_flash'] ?? null;
         unset($_SESSION['portal_flash']);
 
@@ -43,13 +49,48 @@ return [
     },
 
     'POST' => static function (Request $request): Response {
-        $identity = (string) request_input('nim_nip', '');
+        $identity = trim((string) request_input('nim_nip', ''));
         $birthDate = (string) request_input('tanggal_lahir', '');
-        $patient = find_patient_for_portal($identity, $birthDate);
+        $pdo = db();
 
-        if (!is_array($patient)) {
-            $_SESSION['portal_old'] = ['nim_nip' => $identity, 'tanggal_lahir' => $birthDate];
-            $_SESSION['portal_error'] = 'Data pasien tidak ditemukan atau tidak cocok.';
+        try {
+            // Serialise attempts per identity/IP so two concurrent requests
+            // cannot both pass when only one attempt slot remains.
+            $pdo->beginTransaction();
+            portal_lock_unlock_attempt($identity);
+
+            if (portal_unlock_blocked($identity)) {
+                portal_access_log('unlock_throttled', $identity);
+                $pdo->commit();
+                $window = (int) (registration_config()['portal_rate_limit_window_seconds'] ?? 900);
+
+                $_SESSION['portal_old'] = ['nim_nip' => $identity, 'tanggal_lahir' => $birthDate];
+                $_SESSION['portal_error'] = 'Terlalu banyak percobaan. Coba lagi dalam '
+                    .portal_unlock_retry_minutes($window).' menit.';
+
+                return redirect('/form-riwayat');
+            }
+
+            $patient = find_patient_for_portal($identity, $birthDate);
+
+            if (!is_array($patient)) {
+                portal_access_log('unlock_failure', $identity);
+                $pdo->commit();
+                $_SESSION['portal_old'] = ['nim_nip' => $identity, 'tanggal_lahir' => $birthDate];
+                $_SESSION['portal_error'] = 'Data pasien tidak ditemukan atau tidak cocok.';
+
+                return redirect('/form-riwayat');
+            }
+
+            portal_access_log('unlock_success', $identity, (string) $patient['id']);
+            $pdo->commit();
+        } catch (Throwable $exception) {
+            if ($pdo->inTransaction()) {
+                $pdo->rollBack();
+            }
+
+            app_log('error', 'Unlock portal gagal: '.$exception->getMessage());
+            $_SESSION['portal_error'] = 'Terjadi kesalahan. Coba lagi.';
 
             return redirect('/form-riwayat');
         }
